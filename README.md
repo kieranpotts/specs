@@ -1,5 +1,7 @@
 # 📋 Software Requirements Specification (SRS)
 
+<!-- Agents MUST read `./AGENTS.md`. This document is primarily for humans. -->
+
 **A template for managing the lifecycle of software requirements**
 via version control.
 
