@@ -9,15 +9,14 @@ specification (SRS) process.
 
 - [**PRD versus SRS**](./prd.md) \
   How a software requirements specification differs from the product
-  requirements document that precedes it.
+  requirements document that may precede it.
 
 - [**Best practices**](./best-practices.md) \
   How to scope a proposal, write testable requirements, and keep the
-  specification honest as the system evolves.
+  specification current as the system evolves.
 
 - [**Definition of Ready**](./definition-of-ready.md) \
-  A useful set of criteria against which to judge a proposal's readiness for
-  being taken forward for approval and implementation.
+  The checklist a proposal must pass before acceptance.
 
 - [**Contributing**](../CONTRIBUTING.md) \
   The mechanics of the proposal lifecycle — branching, the state machine, and

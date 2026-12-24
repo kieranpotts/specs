@@ -5,33 +5,17 @@
 **A template for managing the lifecycle of software requirements**
 via version control.
 
-This repository is the home of the software requirements specification (SRS) for
-[Project Name]. It defines the major operations and business rules of the
-system, and the constraints within which the system is required to operate.
+The software requirements specification (SRS) for [Project Name] describes
+the system's behavior, business rules, quality requirements, and constraints.
 
-There are two parts to the SRS:
+Read the specification on `latest/main` to see what users can expect in
+production. Merge changes once the corresponding release is live.
 
-- A **mutable, living specification** of _what_ the production system does. The
-  requirements are kept close to the code and configuration they specify, and
-  maintained through the same version control system used to manage change in
-  the software itself. This allows the SRS to be deeply integrated with the
-  regular development lifecycle. A change in requirements is merged into the
-  `latest/main` trunk at the same time as the corresponding code and
-  configuration are shipped to production. The specification therefore never
-  drifts from reality.
-
-- An **immutable, append-only log of product decisions**, in the form of
-  "proposals" that drive changes to the specification. Proposals that are
-  ultimately rejected are recorded, too. The objective is for the evolution of
-  the system to be fully recorded, so its current state is justified by the
-  decision log. Even when stewardship passes to people with no prior knowledge
-  of the project's history, they inherit a deep appreciation for why the system
-  is the way it is.
-
-The SRS drives the [design docs](https://github.com/kieranpotts/design) and
-proposals for changes to the system's requirements may specification may trigger
-[requests for comments (RFCs)](https://github.com/kieranpotts/rfc), where design
-options are discussed.
+Read the proposal archive to understand why requirements changed and which
+alternatives the team rejected. A proposal may also prompt a
+[request for comments](https://github.com/kieranpotts/rfc) on a technical
+decision. The [design docs](https://github.com/kieranpotts/design) describe
+the resulting architecture.
 
 > [!NOTE]
 > This is a reference implementation of
@@ -39,61 +23,18 @@ options are discussed.
 > a technical standard for managing and documenting software requirements
 > specifications (SRS).
 
-## Ecosystem
-
-This repository is one of six that form a coherent, version-controlled
-documentation ecosystem. Each answers a different question about a software
-system.
-
-- [**📋 Software Requirements Specification (SRS)**](https://github.com/kieranpotts/specs) (this repository) \
-  Captures what the system does today, plus proposals being discussed to change
-  the requirements.
-
-- [**📐 Design Docs**](https://github.com/kieranpotts/design) \
-  Architectural views representing the as-is production system, plus proposals
-  to evolve the architecture to meet new requirements.
-
-- [**🗺️ Delivery Plans**](https://github.com/kieranpotts/plans) \
-  Roadmaps, milestones, and the decomposition of work into independently
-  shippable increments.
-
-- [**💬 Requests for Comments (RFC)**](https://github.com/kieranpotts/rfc) \
-  An historical record of key design and technical decisions, plus active
-  proposals and their discussion threads.
-
-- [**🔍 Architecture Audits**](https://github.com/kieranpotts/audits) \
-  Point-in-time evaluations of the structural integrity of the code and data,
-  which drive refactoring work.
-
-- [**⚠️ Risk Register**](https://github.com/kieranpotts/risks) \
-  Security and privacy risks inherent in the system, and the implementation
-  status of mitigation strategies. Plus an archive of past threat modeling
-  workshop reports.
-
-In addition, the [**✨ Agent Skills**](https://github.com/kieranpotts/skills)
-collection offers composable agentic workflows that operate across all six
-repositories.
-
-This separation into dedicated repositories is intended for application software
-that spans multiple code repositories, and potentially multiple teams, where the
-requirements, decisions, designs, plans, audits, and risks are shared concerns
-that sit above any single codebase.
-
-For a standalone code repository – a small utility library, say – it may be
-better to fold all documentation into the same repository.
-
 ## Contents
 
 - [**Specification**](./specification/) \
-  Models and descriptions of the as-is production system.
+  The domain model, behaviors, and quality requirements in production.
 
 - [**Proposals**](./proposals/) \
   A permanent archive of every major proposed change to the specification,
   including those that were ultimately rejected.
 
   - The [`INDEX`](./proposals/INDEX.md) lists all merged proposals, whether
-    released, rejected, or superseded. Open proposals are tracked via the
-    [pull requests](https://github.com/kieranpotts/specs/pulls) system.
+    released, rejected, or superseded. See [open proposals](https://github.com/kieranpotts/specs/pulls)
+    for changes still under review or in development.
 
   - The [`TEMPLATE`](./proposals/TEMPLATE.md) is the starting point
     for a new proposal.
@@ -103,12 +44,40 @@ better to fold all documentation into the same repository.
   maintaining the specification.
 
 - [**Agents**](./AGENTS.md) and [**Skills**](./.agents/skills/) \
-  Instructions for agents to maintain the specification, and to manage the
-  lifecycle of proposals with a high degree of autonomy.
+  Guidance and reusable workflows for coding agents.
 
 - [**Documentation**](./docs/) \
   General guidance on managing software requirements, including best practices
   for scoping product features and writing testable requirements.
+
+## Ecosystem
+
+Use these six repositories to answer different questions about the same system.
+
+- [**📋 Software Requirements Specification (SRS)**](https://github.com/kieranpotts/specs) (this repository) \
+  What does the system do today? What changes have been proposed?
+
+- [**📐 Design Docs**](https://github.com/kieranpotts/design) \
+  How is the production system structured, and how do its parts interact?
+
+- [**🗺️ Delivery Plans**](https://github.com/kieranpotts/plans) \
+  Which tasks depend on each other, and what will ship next?
+
+- [**💬 Requests for Comments (RFCs)**](https://github.com/kieranpotts/rfc) \
+  Which technical options did the team consider, and why did it choose one?
+
+- [**🔍 Architecture Audits**](https://github.com/kieranpotts/audits) \
+  What structural problems did reviewers find in the code and data?
+
+- [**⚠️ Risk Register**](https://github.com/kieranpotts/risks) \
+  Which security and privacy risks remain, and how are they being managed?
+
+The [**✨ Agent Skills**](https://github.com/kieranpotts/skills) collection
+helps automate workflows across these repositories.
+
+Separate repositories are useful when several teams or codebases share the
+same documentation. For a standalone project, such as a small library, you
+can keep the documentation alongside the code.
 
 -----
 

@@ -1,4 +1,4 @@
-# Proposal title, e.g. "Private browsing mode"
+# Proposal title, eg. "Private browsing mode"
 
 - Authors: Your Name [@your-github-handle], ...
 - Created: YYYY-MM-DD
@@ -10,13 +10,9 @@
 - Implementation trackers:
 - Origin: ./product-requirements.md
 
-<!-- `Origin` preserves the product-requirements document (PRD) this proposal
-was specified from — the business-language statement of need, frozen as the
-input it was. It is committed alongside this README as
-`product-requirements.md` and is immutable: the proposal evolves, its
-originating PRD does not. A PRD may come from a discovery session or be
-supplied directly; if this proposal did not originate from a PRD, remove
-this field. -->
+<!-- If a product requirements document (PRD) supplied the original request,
+save it verbatim as product-requirements.md and link to it from Origin.
+Otherwise remove the Origin field. -->
 
 ## Status
 
@@ -68,13 +64,11 @@ preferred over each alternative.
 
 ## Tradeoffs and risks
 
-What are the costs, risks, and drawbacks of the proposed change? Be honest about
-the downsides. Note any "unknowns" that remain at this time.
+What could go wrong? Describe the costs, trade-offs, and remaining unknowns.
 
 ## Questions
 
-Any unresolved questions, or related issues considered out-of-scope for this
-proposal but that will need to be addressed separately.
+Which questions remain open? What needs a separate proposal?
 
 ## References
 

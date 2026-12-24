@@ -4,13 +4,10 @@ Practical guidance for writing proposals and maintaining the specification.
 
 ## Scope each proposal to a single, atomic change
 
-A proposal SHOULD capture one feature or one quality requirement that can be
-reviewed, decided, and shipped independently of any other. Atomic proposals are
-easier to reason about, quicker to decide, and cleaner to record in the log.
-
-When several changes genuinely depend on one another, keep them as separate
-proposals and group them under an epic, linking each child proposal into the
-epic via the epic's `Depends on` field.
+Each feature or quality proposal MUST describe one change that can be
+reviewed and shipped independently. For a larger initiative, group related
+proposals under an epic. Each child proposal names the epic in its own
+`Depends on` field.
 
 ## Specify the end state, not a changelog
 
@@ -27,8 +24,8 @@ an implementation concern and does not belong in the SRS.
 
 ## Write from the perspective of users
 
-Write "authenticated callers can filter the catalog by species," not "we will
-add a species filter."
+Write "authenticated callers can filter the catalog by type," not "we will
+add a type filter."
 
 ## Write functional requirements as testable scenarios
 
@@ -37,7 +34,7 @@ Functional requirements SHOULD be defined as
 acceptance criterion – a concrete, observable behavior that can be checked
 against the running system.
 
-Keep scenarios concrete. Prefer "then the response contains at most 10 pet
+Keep scenarios concrete. Prefer "then the response contains at most 10 product
 records" over "then a reasonable number of records is returned."
 
 Define one behavior per scenario. If a scenario has two unrelated `Then`
@@ -62,17 +59,16 @@ Don't forget to cover the unhappy paths, too: empty results, not-found,
 unauthorized, etc. The edge cases are where requirements are often the most
 ambiguous.
 
-Cross-cutting invariants that constrain many features ("a pet is never in two
-states at once") do not belong in any single scenario. Better to state them as
+Cross-cutting invariants that constrain many features ("a product has only
+one status at a time") do not belong in any single scenario. Better to state them as
 business rules and have the scenarios reference them.
 
 ## Specify the problem, not the solution
 
-Acceptance criteria describe user needs and observable outcomes, never how the
-system is built to meet them. Keep class names, API endpoints, database
-tables, and framework choices out of the specification – it should be possible
-to build the system on any technology stack without changing a word of it.
-Decisions about how the system is built belong in the RFC archive, not here.
+Describe observable outcomes. If an API is part of the product, document
+its public contract under [interfaces](../specification/requirements/behaviors/interfaces/).
+Keep implementation choices such as class names, database tables, and
+frameworks in the design docs and RFCs.
 
 Likewise, use the vocabulary of the business domain (customer, order, refund)
 rather than the vocabulary of the codebase (entity, repository, DTO,
@@ -115,43 +111,25 @@ disagreement, and negotiation belong.
 It keeps the PR history a clean record of how the proposal and specification
 documents evolved during that feedback period.
 
-The discussion thread captures how the consensus formed, but this is ultimately
-summarized in the finalized proposal document. Once the final proposal document
-is merged, the discussion thread has served its purpose and can be dereferenced
-and, eventually, deleted.
+Summarize the decision in the proposal and close the thread after merging.
 
 ## Record rejections as carefully as acceptances
 
-A rejected proposal is not a failure to be hidden. It is a decision worth
-remembering. Reverting its specification edits leaves the system unchanged, but
-the document is merged and kept, so the next person who has the same idea can
-read why it was not pursued.
+Explain why the team declined the change and which alternatives it considered.
+Revert the specification edits before merging the proposal. Future readers
+can then see why the system stayed as it was.
 
-Write the `Motivation`, `Alternatives`, and `Tradeoffs and risks` sections of a
-doomed proposal with the same care as a winning one.
+## Check readiness before acceptance
 
-## Accept only what is ready to build
+A proposal MUST meet the [Definition of Ready](./definition-of-ready.md)
+before acceptance. If a proposal needs more detail, keep it in `PROPOSED`
+while the author addresses the gaps.
 
-Accepting a proposal queues it for implementation, so a proposal SHOULD NOT be
-accepted until its requirement is ready to be built. This is checked at the
-`PROPOSED` → `ACCEPTED` gate against the [Definition of
-Ready](./definition-of-ready.md) – a short checklist confirming the requirement
-is clear, testable, and buildable.
+## Check the specification against production
 
-A proposal can be a good idea yet not be ready to build. When that is the case,
-send it back for refinement rather than accepting it.
-
-## Keep the specification honest
-
-The specification's value rests entirely on one promise: that `latest/main`
-describes production. Protect that promise. Do not merge an accepted proposal
-until its change is actually live.
-
-When implementation reveals that the real behavior differs from the proposed
-specification, reconcile the difference back into the spec before release,
-rather than shipping a specification you know to be wrong.
-
-A specification that is _mostly_ true is one nobody can trust.
+Compare the final implementation with the proposed requirements. Resolve
+discrepancies before merging. Merge an accepted proposal only when the
+change is live.
 
 ## Related
 

@@ -27,7 +27,7 @@ in the domain.
 | `name` | String | The given name of the individual product (eg. "Widget Pro"). |
 | `type` | Enum | The product type category (eg. `furniture`, `electronics`, `apparel`, `kitchenware`, `outdoor`, `accessory`). |
 | `variant` | String | The variant or style within the type (eg. "Oak Finish"). Optional; may be blank for single-variant products. |
-| `age` | Object | Approximate time since manufacture, expressed as `{ value: number, unit: "weeks" | "months" | "years" }`. |
+| `age` | Object | Approximate time since manufacture, expressed as `{ value: number, unit: "weeks" \| "months" \| "years" }`. |
 | `price` | Decimal | Asking price in the catalog's configured currency. |
 | `status` | Enum | Current availability: `available`, `reserved`, or `sold`. |
 | `description` | String | Free-text description of the product, its features, and care requirements. |
@@ -54,8 +54,8 @@ Shopper first adding a product and either checking out or abandoning it.
 | Attribute | Type | Description |
 | --------- | ---- | ----------- |
 | `id` | Unique identifier | Stable, system-assigned identifier. |
-| `ownedBy` | Id | The [`Shopper`](../actors/) actor the basket belongs to. |
-| `productIds` | Array of ids | The products currently in the basket. |
+| `ownedBy` | ID | The [`Shopper`](../actors/) actor the basket belongs to. |
+| `productIds` | Array of IDs | The products currently in the basket. |
 | `updatedAt` | Timestamp | When the basket was last modified. |
 
 ### Order
@@ -67,9 +67,9 @@ bought, and the [`Payment`](#payment) that settled it. Unlike a `Basket`, an
 | Attribute | Type | Description |
 | --------- | ---- | ----------- |
 | `id` | Unique identifier | Stable, system-assigned identifier. |
-| `placedBy` | Id | The [`Shopper`](../actors/) actor that placed the order. |
-| `productIds` | Array of ids | The products purchased, each of which moves to `sold`. |
-| `paymentId` | Id | The [`Payment`](#payment) that settled the order. |
+| `placedBy` | ID | The [`Shopper`](../actors/) actor that placed the order. |
+| `productIds` | Array of IDs | The products purchased, each of which moves to `sold`. |
+| `paymentId` | ID | The [`Payment`](#payment) that settled the order. |
 | `total` | Decimal | The order total in the catalog's configured currency. |
 | `status` | Enum | Order lifecycle: `placed`, `paid`, or `failed` (see [rules](../../requirements/behaviors/rules/)). |
 | `placedAt` | Timestamp | When the order was placed. |
@@ -84,7 +84,7 @@ stores only a provider-issued token and the result — never raw card data (see
 | Attribute | Type | Description |
 | --------- | ---- | ----------- |
 | `id` | Unique identifier | Stable, system-assigned identifier. |
-| `orderId` | Id | The [`Order`](#order) this payment settles. |
+| `orderId` | ID | The [`Order`](#order) this payment settles. |
 | `amount` | Decimal | The amount captured, in the catalog's configured currency. |
 | `providerToken` | String | Opaque token returned by the payment provider; no card data is stored. |
 | `idempotencyKey` | String | Caller-supplied key that makes capture safe to retry (see [idempotence](../../requirements/qualities/reliability/idempotence.md)). |
@@ -120,7 +120,7 @@ erDiagram
   SHOPPER ||--o| BASKET : "owns (0..1)"
   BASKET }o--o{ PRODUCT : "contains"
   SHOPPER ||--o{ ORDER : "places"
-  ORDER }o--o{ PRODUCT : "purchases"
+  ORDER |o--|{ PRODUCT : "purchases"
   ORDER ||--|| PAYMENT : "settled by"
 
   CATEGORY {
@@ -262,9 +262,9 @@ classDiagram
   Product ..> Status : has
   Reservation ..> Partner : heldBy
   Shopper "1" --> "0..1" Basket : owns
-  Basket "1" --> "0..*" Product : contains
+  Basket "0..*" --> "0..*" Product : contains
   Shopper "1" --> "0..*" Order : places
-  Order "1" --> "1..*" Product : purchases
+  Order "0..1" --> "1..*" Product : purchases
   Order "1" --> "1" Payment : "settled by"
   Order ..> OrderStatus : has
   Payment ..> PaymentStatus : has

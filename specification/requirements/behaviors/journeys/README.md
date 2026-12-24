@@ -102,7 +102,7 @@ sequenceDiagram
     Note over API: order.placed event published (see interfaces)
   else Payment declined / provider unavailable
     PSP-->>API: declined / no response
-    API-->>API: products unchanged; any consumed hold released (R8)
+    API-->>API: Release applicable holds, leave other products unchanged (R8)
     API-->>S: Checkout failed (may be retried)
   end
 ```

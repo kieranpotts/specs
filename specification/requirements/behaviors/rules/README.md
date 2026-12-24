@@ -29,12 +29,11 @@ _Replace the illustrative rules below with your own._
   `status` at any time: `available`, `reserved`, or `sold`. It is never in more
   than one state at once.
 
-- **R2 — Catalog records are read-only to callers.** No caller-facing operation
-  creates, edits, or deletes a `Product` record, nor changes any attribute other
-  than `status`. The descriptive catalog (names, prices, descriptions, photos,
-  tags) is maintained solely through a separate administrative function (see
-  [scope](../../../context/overview/scope.md)). The two exceptions both change
-  only `status`: reservation operations (R3–R5), and Shopper checkout (R6–R8).
+- **R2 — Callers cannot edit listings.** Only the
+  [administrative function](../../../context/overview/scope.md) can create
+  or delete products or change descriptive details such as names, prices,
+  photos, and tags. Reservation operations (R3–R5) and checkout (R6–R8)
+  can change availability and the associated reservation details.
 
 - **R3 — Reservation requires an available product.** A
   [Partner](../../../context/actors/) may reserve a `Product` only when its
@@ -43,11 +42,11 @@ _Replace the illustrative rules below with your own._
   that is already `reserved` or `sold` is rejected, and the product's state is
   unchanged.
 
-- **R4 — Only the holder may release.** A `reserved` product may be returned to
-  `available` by a caller-facing operation only when the caller is the
-  [Partner](../../../context/actors/) that holds the reservation. Any other
-  caller's release request is rejected without changing state. A reservation may
-  also lapse automatically (R5); that path is not caller-triggered.
+- **R4 — Only the holder may request release.** Only the
+  [Partner](../../../context/actors/) who holds a reservation can release
+  it through the release operation. Reject other callers' requests without
+  changing the product's status. Expiration (R5) and checkout failure (R8)
+  can also release a hold automatically.
 
 - **R5 — Reservations expire.** A reservation that is neither released nor
   advanced to `sold` within its hold window automatically lapses, returning the
@@ -68,12 +67,11 @@ _Replace the illustrative rules below with your own._
   retried checkout never captures twice (see
   [idempotence](../../qualities/reliability/idempotence.md)).
 
-- **R8 — Failed checkout leaves no product sold.** If a checkout fails at any
-  step — an unpurchasable product (R6), a declined payment, or a provider outage
-  (R7) — every product in the basket is left in the status it held before
-  checkout began, and any reservation the checkout would have consumed is
-  released back to `available`. A failed checkout never leaves a product in a
-  partially-purchased state.
+- **R8 — Failed checkout creates no sale.** If a product is unavailable
+  (R6) or payment fails (R7), checkout moves no product to `sold`. Release
+  any hold the checkout would have consumed, returning that product to
+  `available`. All other products keep their previous status, including
+  products reserved by another holder.
 
 ## Lifecycle: Product status
 
@@ -101,8 +99,8 @@ stateDiagram-v2
   recorded as the holder.
 
 - **reserved → available.** The holding Partner releases the reservation (R4),
-  the reservation lapses (R5), or the administrative function releases it —
-  returning the product to the catalog.
+  the reservation lapses (R5), a failed checkout releases the hold (R8),
+  or the administrative function releases it.
 
 - **available → sold.** A [Shopper](../../../context/actors/) buys an available
   product through checkout, once payment is captured (R7), or the administrative

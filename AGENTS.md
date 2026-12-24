@@ -67,7 +67,7 @@ unmerged and delete the branch.
     original PR's `#released` label for `#superseded`, and set its `Status`.
 
 Squash-merge with the message `<type>: <description> - RELEASED|REJECTED`, where
-`<type>` is `feature` (feature) or `update` (quality, epic). Then close the
+`<type>` is `behavior` (feature) or `update` (quality, epic). Then close the
 discussion, and number the proposal in `proposals/INDEX.md` with a commit
 direct to `latest/main`.
 
@@ -121,7 +121,7 @@ Claude Code.
 ## References
 
 The following technical standards (TS) govern this project. Fetch and ingest
-the relevant standards as-and-when required for the task at hand.
+the relevant standards as needed for the task.
 
 - [**TS-1: Software Requirements Specification**](https://kieranpotts.com/standards/001/AGENTS.md)
 - [**TS-25: Technical Documentation**](https://kieranpotts.com/standards/025/AGENTS.md)

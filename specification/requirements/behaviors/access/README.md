@@ -1,46 +1,30 @@
 # Access
 
-This section is the authoritative map of which
-[actors](../../../context/actors/) may exercise which capabilities of the
-system. Where [actors](../../../context/actors/) describes _who_ the
-participants are, this section states _what each is permitted to do_.
+Use this matrix to check what each [actor](../../../context/actors/) can do.
+[Features](../features/) describe the behavior of each operation.
+[Business rules](../rules/) specify conditions such as ownership.
 
-Permissions are inherited down the [actor hierarchy](../../../context/actors/):
-a capability available to a lower-privileged actor is available to all
-higher-privileged actors. State each capability once, against the
-lowest-privileged actor that holds it. The matrix below is the single place to
-read off the complete permission picture; individual [features](../features/)
-specify the behavior of each capability, and [rules](../rules/) govern any
-finer-grained conditions.
-
-_Replace the capabilities and actors below with your own. One row per
-capability, one column per actor, ordered from lowest to highest privilege._
+_Use one row per capability and one column per actor. Include inherited
+permissions so readers can check a role by reading down its column._
 
 ## Permission matrix
 
 | Capability | Anonymous User | Authenticated User | Partner | Shopper |
 | ---------- | :------------: | :----------------: | :-----: | :-----: |
-| List and filter the catalog | — | ✓ | ✓ | ✓ |
-| Search the catalog | — | ✓ | ✓ | ✓ |
-| Retrieve a single product by ID | — | ✓ | ✓ | ✓ |
-| Reserve an available product | — | — | ✓ | — |
-| Release a reservation it holds | — | — | ✓ | — |
-| Manage its own basket | — | — | — | ✓ |
-| Check out and pay | — | — | — | ✓ |
-| View its own orders | — | — | — | ✓ |
+| List and filter the catalog | No | Yes | Yes | Yes |
+| Search the catalog | No | Yes | Yes | Yes |
+| Retrieve a single product by ID | No | Yes | Yes | Yes |
+| Reserve an available product | No | No | Yes | No |
+| Release an existing reservation the caller holds | No | No | Yes | No |
+| Manage the caller's basket | No | No | No | Yes |
+| Check out and pay | No | No | No | Yes |
+| View the caller's orders | No | No | No | Yes |
 
-✓ = permitted. — = not permitted. Read capabilities granted to the Authenticated
-User are inherited by both Partner and Shopper.
+Anonymous users must authenticate before performing any operation.
+Partners and Shoppers inherit the read permissions of an Authenticated User.
+The two roles are independent. Depending on the claims in their
+[credential](../../../context/glossary/), callers can have either role,
+both, or neither.
 
-Anonymous Users hold no capabilities: every operation requires a valid
-[credential](../../../context/glossary/), so unauthenticated requests are
-rejected.
-
-The read capabilities are stated once, against Authenticated User, and inherited
-by both Partner and Shopper. The reserve/release and basket/checkout capabilities
-are two independent sets over that base: a caller may hold either, both, or
-neither, according to the claims in its
-[credential](../../../context/actors/). A Partner may only release a reservation
-it placed itself ([rule R4](../rules/)); a Shopper may only check out its own
-basket and view its own orders. Neither set is a superset of the other, so they
-occupy separate columns rather than a single privilege ladder.
+Partners may release only their own reservations ([rule R4](../rules/)).
+Shoppers may check out only their own baskets and view only their own orders.

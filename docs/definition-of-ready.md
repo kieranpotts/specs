@@ -1,22 +1,11 @@
 # Definition of Ready
 
-The *Definition of Ready (DoR)* is a short checklist that confirms a proposal's
-requirement is well-formed enough to be built. It is applied at a single point
-in the [proposal lifecycle](../CONTRIBUTING.md#the-proposal-lifecycle): the
-`PROPOSED` → `ACCEPTED` gate.
+Use the Definition of Ready (DoR) before moving a proposal from `PROPOSED`
+to `ACCEPTED` in the [proposal lifecycle](../CONTRIBUTING.md#lifecycle).
+A proposal MUST meet every criterion before acceptance.
 
-Accepting a proposal queues its requirement for implementation, so a proposal
-MUST NOT be accepted until it meets every criterion below. A proposal can be a
-good idea and still fail this checklist. When that happens, send it back for
-refinement rather than accepting it — and rather than rejecting it, which is
-reserved for ideas the product has decided not to pursue.
-
-The DoR judges _readiness_, not _merit_. Whether the change is worth making is
-settled in the discussion thread before this gate. What remains here is a
-mechanical check that the requirement is clear, testable, and buildable.
-
-This page is the single canonical source of the checklist — both humans and
-agents work from it.
+Use the discussion thread to decide whether the change is worth making.
+Use this checklist to decide whether the team can build and verify it.
 
 ## The checklist
 
@@ -45,13 +34,11 @@ A proposal's specification edits are ready when *all* of the following hold:
   proposals, each of those is itself accepted (or further along) and linked
   via `Depends on`.
 
-- **The work is implementable in small increments.** Buildable and shippable
-  incrementally, not one large all-or-nothing delivery.
+- **The work can ship in small increments.** The team can deliver the
+  requirement in steps.
 
-These criteria are deliberately generic, so they apply to any proposal
-regardless of its subject. The emphasis throughout is on the readiness of the
-*requirements* – not on the readiness of a design or a delivery plan, which are
-out-of-scope for the specification.
+Apply these criteria to the requirements. The design and delivery plan
+are outside the scope of this review.
 
 ## When a proposal is not ready
 

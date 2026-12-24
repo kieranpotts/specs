@@ -2,50 +2,29 @@
 
 <!-- Agents MUST read `./AGENTS.md`. This document is primarily for humans. -->
 
-These contributing guidelines provide step-by-step instructions for iterating on
-product specifications.
+Anyone with write access can propose a change to the software requirements
+specification (SRS). Technical leads write and maintain the proposals and
+specification with product managers. Product managers agree on acceptance
+criteria and decide whether to accept or reject each proposal.
 
-The focus here is on the mechanics and guardrails of the proposal process. See
-the [documentation](./docs/) for more general guidance on how to get the most
-out of the SRS process.
-
-The SRS is maintained by technical teams, in collaboration with product
-managers. Product managers are ultimately responsible for accepting or rejecting
-product proposals, and agreeing to their acceptance criteria. But it is the role
-of technical leads to produce and maintain these artifacts, and to manage their
-lifecycle.
-
-Anyone with write access to this repository may propose changes to the
-functional and non-functional requirements of the system, for product
-consideration.
+See the [requirements guide](./docs/) for help scoping and writing proposals.
 
 See also [TS-1](https://kieranpotts.com/standards/001)
 for the technical standard that underpins this process.
 
-****
-The capitalized words REQUIRED, MUST, MUST NOT, RECOMMENDED, SHOULD,
-SHOULD NOT, OPTIONAL, and MAY herein are to be interpreted as described
-in [IETF RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
-****
+> [!IMPORTANT]
+> The terms REQUIRED, MUST, MUST NOT, RECOMMENDED, SHOULD, SHOULD NOT,
+> OPTIONAL, and MAY have the meanings defined in
+> [IETF RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
 
 ## Lifecycle
 
-The [specification artifacts](./specification/) on `latest/main` always reflect
-the current state of the system as experienced by real users in production right
-now. Changes to that state are introduced through [proposals](./proposals/).
+The [specification](./specification/) on `latest/main` describes production.
+Use a [proposal](./proposals/) to change it.
 
-Each proposal moves through a defined state machine. The current state of a
-proposal is shown in the document's `Status` field. In addition, to make it
-easier to search and filter pending proposals, corresponding labels are applied
-to open pull requests: `#proposed`, `#accepted`, `#rejected`, `#released`.
-
-`#superseded` is the one exception. It replaces `#released` on the original
-proposal's pull request once a later proposal has replaced or removed the
-feature — an edit to an already-merged, already-closed historical PR, not to
-an open one, since the superseding proposal is what actually opens and moves
-through this workflow.
-
-The states are:
+Record each proposal's state in `Status`. From `PROPOSED` onward, replace
+the previous state label on the pull request (PR) as the proposal advances.
+Keep the type label throughout.
 
 - `DRAFT`: The proposal is being written.
 
@@ -63,8 +42,7 @@ The states are:
 - `SUPERSEDED`: A previously released proposal that is no longer in effect,
   because a later proposal replaced or removed the feature.
 
-The following state transitions are permitted. They are intended to be simple,
-memorable, and easy to enforce through automation and agentic workflows.
+The diagram and table show all permitted transitions.
 
 ```mermaid
 stateDiagram-v2
@@ -81,73 +59,73 @@ stateDiagram-v2
 
 | From       | To           | Condition                                 |
 | ---------- | ------------ | ----------------------------------------- |
-| _(new)_    | `DRAFT`      | Initial state, scaffolding the document.  |
+| _(new)_    | `DRAFT`      | The author starts a proposal.             |
 | `DRAFT`    | `PROPOSED`   | Proposal and spec edits complete.         |
-| `PROPOSED` | `ACCEPTED`   | Final comments wrapped. Ready. Accepted.  |
-| `PROPOSED` | `REJECTED`   | Final comments concluded. Rejected.       |
+| `PROPOSED` | `ACCEPTED`   | Ready and approved by product managers.   |
+| `PROPOSED` | `REJECTED`   | Product managers reject the proposal.       |
 | `ACCEPTED` | `RELEASED`   | Implementation shipped to production.     |
 | `RELEASED` | `SUPERSEDED` | Superseded by a later proposal.           |
 
 Transitions not listed are not permitted. A proposal MUST NOT move backwards
 and MUST NOT skip states.
 
-Abandoning a `DRAFT` is not a state transition, since nobody has yet decided
-anything to record: no stakeholder has reviewed it, and a draft's own pull
-request is never merged. Simply close the pull request unmerged and delete
-its branch. This leaves no trace in `latest/main` — nothing to revert, and no
-`REJECTED` entry, since `REJECTED` specifically means stakeholders considered
-and declined a complete proposal.
+To abandon a `DRAFT`, close the PR without merging and delete the branch.
+Reserve `REJECTED` for a complete proposal that stakeholders reviewed and
+declined.
 
 ## Workflow
 
 > [!TIP]
 > [Agent skills](./.agents/skills/) are available to help automate some steps in
-> this workflow. It is RECOMMENDED to use agents to drive state transitions.
-> Doing so helps to maintain consistency.
+> this workflow. Using agents for state transitions is RECOMMENDED.
 
-A pull request is the formal vehicle for a proposal. Open it as a draft as soon
-as you are ready to start writing the proposal document.
+1.  Create a branch from `latest/main`. Use `latest/proposal/<slug>` for a
+    feature or quality proposal and `latest/epic/<slug>` for an epic.
 
-1.  Branch off `latest/main` as `latest/proposal/<slug>` for a feature or
-    quality proposal, or as `latest/epic/<slug>` for an epic. (An epic is a
-    special case, encapsulating multiple interdependent proposals for easier
-    tracking of dependencies.)
+2.  Copy the [proposal template](./proposals/TEMPLATE.md) to
+    `proposals/<slug>/README.md`. Explain the rationale, impact on the
+    business and customers, and alternatives. If you received a
+    [product requirements document (PRD)](./docs/prd.md), preserve it
+    verbatim alongside the proposal as `product-requirements.md` and link
+    to it from `Origin`. Otherwise, remove the field.
 
-2.  Copy the [template](./proposals/TEMPLATE.md) to `proposals/<slug>/README.md`.
-    Fill it out, describing the change in full – the rationale, the impact on
-    the business and its customers, and the alternatives considered.
+3.  Edit the [specification](./specification/) to describe the system as
+    it will work once the change ships.
 
-3.  Edit the [`specification/`](./specification/) artifacts to reflect the
-    intended final state of the system after the change ships.
+4.  Commit and open a draft PR. Use a short lowercase description and
+    exactly one type label. Fill in the PR template above the horizontal
+    rule and leave the checklist in place.
 
-4.  Commit your changes and open the pull request as a draft, titled `behavior:
-    <description>` for a feature proposal, or `create: <description>` for a
-    quality or epic proposal, where `<description>` is a short prose title,
-    written full lowercase. Apply exactly one type label to the PR – `BEHAVIOR`,
-    `QUALITY`, or `EPIC`. Fill out the top of the PR template (above the
-    horizontal rule). Leave the checklist for now.
+    | Proposal | Type label | Draft PR title |
+    | -------- | ---------- | -------------- |
+    | Feature | `BEHAVIOR` | `behavior: <description>` |
+    | Quality | `QUALITY` | `create: <description>` |
+    | Epic | `EPIC` | `create: <description>` |
 
 5.  Open a [discussion thread](https://github.com/kieranpotts/specs/discussions)
     using the appropriate form for the proposal type (feature, quality, or epic).
     Link the discussion and the pull request to each other, recording the thread
     in the proposal document's `Discussion thread` field.
 
-6.  Keep the pull request in draft while you refine it. When the document and
-    spec edits are complete and ready for full stakeholder review, mark the PR
-    as ready for review (which takes it out of draft) and apply the
-    `#proposed` label.
+6.  When the proposal and specification edits are ready for review, set
+    `Status` to `PROPOSED`, mark the PR ready, and apply `#proposed`.
 
-7.  Once stakeholders decide, apply the `#accepted` or `#rejected` label. If
-    accepted, formulate delivery plans in the product's backlog.
+7.  Record the decision and replace the state label.
 
-8.  Once the change is live in production, apply the `#released` label and
-    merge the pull request. If rejected, revert the specification edits before
-    merging, and apply the `#rejected` label.
+    - **Accepted.** Check the [Definition of Ready](./docs/definition-of-ready.md)
+      before acceptance. Set `ACCEPTED` and apply `#accepted`. Plan delivery
+      in the product backlog. Keep the PR open until the change is live,
+      then set `RELEASED` and replace `#accepted` with `#released`.
+    - **Rejected.** Set `REJECTED` and apply `#rejected`. Record the reason
+      and revert the specification edits. Keep the proposal and its files.
 
-9.  Once a later, released proposal replaces or removes a released feature,
-    swap `#released` for `#superseded` on the original proposal's pull
-    request — closed and merged long ago, but still editable by label — and
-    set its document's `Status` to `SUPERSEDED`.
+8.  Squash-merge the PR and close the discussion. Assign the next proposal
+    number in the [index](./proposals/INDEX.md) and commit the index change
+    directly to `latest/main`.
+
+9.  When a later release replaces or removes the requirement, change the
+    original PR's label from `#released` to `#superseded`. Update the
+    original proposal's status, date, successor link, and index entry.
 
 ## Rules
 
@@ -175,13 +153,11 @@ as you are ready to start writing the proposal document.
   understanding in the proposal `README.md` or the spec edits, never by editing
   the preserved PRD.
 
-- A proposal SHOULD NOT move from `DRAFT` to `PROPOSED` until it is genuinely
-  ready for review; early feedback MAY still be solicited via the discussion
-  thread while still in `DRAFT`.
+- A proposal SHOULD NOT enter `PROPOSED` until it is ready for review.
+  Authors MAY seek early feedback in the discussion while drafting.
 
-- Once a requirement is `PROPOSED`, from this point on in its lifecycle, the
-  author SHOULD NOT make further material changes to the proposed
-  specifications, except in response to reviewer feedback.
+- Once a proposal is `PROPOSED`, the author SHOULD NOT make material changes
+  except in response to feedback.
 
 - The discussion thread MUST be closed when the PR is merged.
 
@@ -189,24 +165,23 @@ as you are ready to start writing the proposal document.
   of Ready](./docs/definition-of-ready.md). A sound-but-incomplete proposal is
   sent back for refinement, not accepted.
 
-- A decision, once taken (`ACCEPTED` or `REJECTED`), MUST NOT be reversed by
-  moving the proposal backwards. Instead, past decisions MAY be `SUPERSEDED` by
-  new proposals.
+- Decisions MUST NOT be reversed. Only a released proposal can become
+  `SUPERSEDED`.
 
-- A proposal's pull request MUST stay open until the corresponding changes in
-  code and configuration are in production; it is not enough for a proposal to
-  be approved. Thus the `latest/main` specification stays current with production.
+- An accepted proposal's PR MUST stay open until the corresponding changes
+  are live in production.
 
 - A proposal MUST be assigned a sequential number after merge, recorded in
   [`proposals/INDEX.md`](./proposals/INDEX.md) in a direct-to-main commit.
 
 - The message of the squash commit MUST take the form `<type>: <description> -
-  RELEASED|REJECTED`, where `<type>` is `feature` for a feature proposal, or
+  RELEASED|REJECTED`, where `<type>` is `behavior` for a feature proposal, or
   `update` for a quality or epic proposal.
 
-- Once a proposal is merged into `latest/main`, its document MUST be treated as
-  immutable. To revisit a decision, open a new proposal that supersedes the
-  original, cross-referenced via the `Supersedes` and `Superseded by` fields.
+- Merged proposals MUST remain unchanged except when marking a released
+  proposal as `SUPERSEDED`. Update only `Status`, `Last updated`, and
+  `Superseded by` on the original. Link back from the new proposal using
+  `Supersedes`.
 
 - A proposal document MUST NOT be deleted, including rejected ones.
 
@@ -217,27 +192,21 @@ as you are ready to start writing the proposal document.
 
 ### Pre-commit hooks
 
-It is RECOMMENDED to install the [pre-commit](https://pre-commit.com) framework
-to enable local validation hooks before committing. You need only to run the
-following command once to install pre-commit system-wide:
+The [pre-commit](https://pre-commit.com) framework is RECOMMENDED for
+local validation. Install it once for your user account.
 
 ```bash
 pipx install pre-commit
 ```
 
-Then install the pre-commit hooks in every local repository where you want
-pre-commit checks to be run:
+Run the following command in each repository where you want to enable checks.
 
 ```bash
 pre-commit install
 ```
 
-This installs all hook types declared in `.pre-commit-config.yaml`
-(`pre-commit`, `commit-msg`).
-
-Edit `./.pre-commit-config.yaml` to configure the pre-commit validation checks
-you want for your project. See the [pre-commit](https://pre-commit.com) docs for
-details.
+This installs the `pre-commit` and `commit-msg` hooks. To change which checks
+run, edit [the pre-commit configuration](./.pre-commit-config.yaml).
 
 ## Contributor license agreement
 

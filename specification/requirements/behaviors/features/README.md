@@ -3,12 +3,10 @@
 This section documents the user-facing features and behaviors of the current
 production system — the system's functional requirements.
 
-Features are organized by actor. Because of the [actor
-hierarchy](../../../context/actors/) — in which privileges and permissions are
-inherited — features are specified once only, for the lowest-order actor type
-that has access to the feature. Thus, the features specified for Authenticated
-Users are available to all higher-privileged actor types. The complete map of
-which actor may exercise which capability is recorded in [access](../access/).
+Each feature appears under the [actor](../../../context/actors/) that
+first gains access to it. Partners and Shoppers both inherit the features
+of Authenticated Users. See the [permission matrix](../access/) for the
+full list of capabilities by role.
 
 We use [Gherkin](https://cucumber.io/docs/gherkin/) notation to specify the
 system's functions. Each feature lives in its own `.feature` file. Writing
@@ -42,14 +40,14 @@ negative invariant or a time-triggered rule, say — is recorded as such in
 merely absent.
 
 A feature or scenario whose removal has been agreed, but whose behavior is
-still in production, carries a `@deprecated` tag alongside its rule tags, with
+still in production, carries an `@deprecated` tag alongside its rule tags, with
 a comment naming the proposal that removes it and, where committed, the release
 or date after which the behavior is unavailable:
 
 ```feature
   @R3 @deprecated
-  # Deprecated by proposal `catalog-read-api`. Unavailable after 2027-01-01.
-  Scenario: [F4.3] Reserve a product by legacy SKU
+  # Deprecated by proposal `remove-legacy-sku`. Unavailable after 2027-01-01.
+  Scenario: [F4.7] Reserve a product by legacy SKU
 ```
 
 The tag is removed only by deleting the scenario, once the behavior is gone
