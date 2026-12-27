@@ -256,9 +256,8 @@ prompt the user for clarification.
 
 ## References
 
-- [Best practices](../../../docs/best-practices.md) \
-  Read when you need to point the user at the conventions for authoring
-  specification content.
+- [Best practices](../../../docs/best-practices.md) — Read when you need to
+  point the user at the conventions for authoring specification content.
 
-- [Pull request checklist](../../../.github/PULL_REQUEST_TEMPLATE.md) \
-  Read when filling out the pull request description in step 9.
+- [Pull request checklist](../../../.github/PULL_REQUEST_TEMPLATE.md) — Read
+  when filling out the pull request description in step 9.

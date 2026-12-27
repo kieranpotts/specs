@@ -63,18 +63,16 @@ flowchart LR
 
 ## Related skills
 
-- [**accept-spec**](../accept-spec/) \
-  Records the approval that queues the implementation this skill lands.
+- [**accept-spec**](../accept-spec/) — Records the approval that queues the
+  implementation this skill lands.
 
-- [**reject-spec**](../reject-spec/) \
-  Lands a proposal that was decided the other way, reverting the
-  specification edits first.
+- [**reject-spec**](../reject-spec/) — Lands a proposal that was decided the
+  other way, reverting the specification edits first.
 
-- [**supersede-spec**](../supersede-spec/) \
-  Retires a released proposal once a later one replaces or removes its
-  feature.
+- [**supersede-spec**](../supersede-spec/) — Retires a released proposal once
+  a later one replaces or removes its feature.
 
 ## References
 
-- [Contributing guidelines](../../../CONTRIBUTING.md) — the lifecycle state
-  machine, the squash-commit message form, and the numbering rule.
+- [Contributing guidelines](../../../CONTRIBUTING.md) — Covers the lifecycle
+  state machine, the squash-commit message form, and the numbering rule.

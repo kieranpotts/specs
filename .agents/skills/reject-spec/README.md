@@ -57,17 +57,16 @@ flowchart LR
 
 ## Related skills
 
-- [**propose-spec**](../propose-spec/) \
-  Opens the proposal for the stakeholder review that this skill concludes.
+- [**propose-spec**](../propose-spec/) — Opens the proposal for the stakeholder
+  review that this skill concludes.
 
-- [**accept-spec**](../accept-spec/) \
-  Records the opposite decision at the same gate.
+- [**accept-spec**](../accept-spec/) — Records the opposite decision at the
+  same gate.
 
-- [**release-spec**](../release-spec/) \
-  Lands an accepted proposal, keeping its specification edits rather than
-  reverting them.
+- [**release-spec**](../release-spec/) — Lands an accepted proposal, keeping
+  its specification edits rather than reverting them.
 
 ## References
 
-- [Contributing guidelines](../../../CONTRIBUTING.md) — the lifecycle state
-  machine, the squash-commit message form, and the numbering rule.
+- [Contributing guidelines](../../../CONTRIBUTING.md) — Covers the lifecycle
+  state machine, the squash-commit message form, and the numbering rule.

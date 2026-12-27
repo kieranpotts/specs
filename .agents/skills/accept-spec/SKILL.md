@@ -151,6 +151,5 @@ prompt the user for clarification.
 
 ## References
 
-- [Definition of Ready](../../../docs/definition-of-ready.md) \
-  Read in full at step 2. This is the canonical readiness checklist the
-  `PROPOSED` → `ACCEPTED` gate verifies.
+- [Definition of Ready](../../../docs/definition-of-ready.md) — This is the
+  canonical readiness checklist the `PROPOSED` → `ACCEPTED` gate verifies.

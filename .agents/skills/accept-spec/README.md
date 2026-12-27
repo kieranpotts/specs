@@ -62,19 +62,19 @@ flowchart LR
 
 ## Related skills
 
-- [**propose-spec**](../propose-spec/) \
-  Opens the proposal for the stakeholder review that this skill concludes.
+- [**propose-spec**](../propose-spec/) — Opens the proposal for the stakeholder
+  review that this skill concludes.
 
-- [**reject-spec**](../reject-spec/) \
-  Records the opposite decision at the same gate.
+- [**reject-spec**](../reject-spec/) — Records the opposite decision at the
+  same gate.
 
-- [**release-spec**](../release-spec/) \
-  Lands the accepted proposal once its implementation is live in production.
+- [**release-spec**](../release-spec/) — Lands the accepted proposal once its
+  implementation is live in production.
 
 ## References
 
-- [Definition of Ready](../../../docs/definition-of-ready.md) — the readiness
+- [Definition of Ready](../../../docs/definition-of-ready.md) — The readiness
   checklist verified at this gate.
 
-- [Contributing guidelines](../../../CONTRIBUTING.md) — the lifecycle state
-  machine and the permitted transitions.
+- [Contributing guidelines](../../../CONTRIBUTING.md) — Covers the lifecycle
+  state machine and the permitted transitions.

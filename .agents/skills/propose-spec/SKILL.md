@@ -153,6 +153,6 @@ prompt the user for clarification.
 
 ## References
 
-- [Pull request checklist](../../../.github/PULL_REQUEST_TEMPLATE.md) \
+- [Pull request checklist](../../../.github/PULL_REQUEST_TEMPLATE.md) —
   Read when confirming the pull request is complete before taking it out of
   draft.

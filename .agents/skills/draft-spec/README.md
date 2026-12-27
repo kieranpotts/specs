@@ -56,14 +56,14 @@ flowchart LR
 
 ## Related skills
 
-- [**propose-spec**](../propose-spec/) \
-  Takes the pull request this skill opened out of draft, once the proposal
-  document and specification edits are complete.
+- [**propose-spec**](../propose-spec/) — Takes the pull request this skill
+  opened out of draft, once the proposal document and specification edits
+  are complete.
 
 ## References
 
-- [Best practices](../../../docs/best-practices.md) — conventions for
+- [Best practices](../../../docs/best-practices.md) — Conventions for
   authoring specification content.
 
-- [Contributing guidelines](../../../CONTRIBUTING.md) — the lifecycle state
-  machine and the workflow this skill starts.
+- [Contributing guidelines](../../../CONTRIBUTING.md) — Covers the lifecycle
+  state machine and the workflow this skill starts.

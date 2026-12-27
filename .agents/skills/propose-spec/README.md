@@ -59,17 +59,16 @@ flowchart LR
 
 ## Related skills
 
-- [**draft-spec**](../draft-spec/) \
-  Scaffolds the branch, document, and pull request that this skill takes out
-  of draft.
+- [**draft-spec**](../draft-spec/) — Scaffolds the branch, document, and pull
+  request that this skill takes out of draft.
 
-- [**accept-spec**](../accept-spec/) \
-  Records the stakeholders' approval, the next transition after this one.
+- [**accept-spec**](../accept-spec/) — Records the stakeholders' approval, the
+  next transition after this one.
 
-- [**reject-spec**](../reject-spec/) \
-  Records the stakeholders' rejection, the alternative next transition.
+- [**reject-spec**](../reject-spec/) — Records the stakeholders' rejection,
+  the alternative next transition.
 
 ## References
 
-- [Contributing guidelines](../../../CONTRIBUTING.md) — the lifecycle state
-  machine and the permitted transitions.
+- [Contributing guidelines](../../../CONTRIBUTING.md) — Covers the lifecycle
+  state machine and the permitted transitions.

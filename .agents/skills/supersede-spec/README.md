@@ -55,15 +55,13 @@ flowchart LR
 
 ## Related skills
 
-- [**release-spec**](../release-spec/) \
-  Lands the successor proposal whose release is what makes this supersession
-  possible.
+- [**release-spec**](../release-spec/) — Lands the successor proposal whose
+  release is what makes this supersession possible.
 
-- [**draft-spec**](../draft-spec/) \
-  Scaffolds that successor proposal, whose `Supersedes` field this skill
-  checks for the reciprocal link.
+- [**draft-spec**](../draft-spec/) — Scaffolds that successor proposal, whose
+  `Supersedes` field this skill checks for the reciprocal link.
 
 ## References
 
-- [Contributing guidelines](../../../CONTRIBUTING.md) — the lifecycle state
-  machine and the rule that merged proposals are immutable.
+- [Contributing guidelines](../../../CONTRIBUTING.md) — Covers the lifecycle
+  state machine and the rule that merged proposals are immutable.
