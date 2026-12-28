@@ -21,17 +21,16 @@ proposal has replaced or removed its feature. Update only the status, the
 
 ## Parameters
 
-Determine the following information from the surrounding context and
-environment, if possible. If you're uncertain about the required parameters,
-prompt the user for clarification.
+Infer the inputs from the conversation, working directory, and environment.
+Ask the user if a required input is missing or ambiguous.
 
-- **The proposal being superseded — REQUIRED.** A released proposal, given by
-  slug, index number, or description. Infer it from a phrasing such as "X is
+- **Proposal being superseded (REQUIRED)** — A released proposal, given by slug,
+  index number, or description. Infer it from a phrasing such as "X is
   superseded by Y", or prompt for it.
 
-- **The successor proposal — REQUIRED.** The later released proposal that
-  replaced or removed the feature. There is no standalone supersession, so
-  prompt for it if it is not clear from context.
+- **Successor proposal (REQUIRED)** — The later released proposal that replaced
+  or removed the feature. There is no standalone supersession, so prompt for it
+  if it is not clear from context.
 
 ## Success criteria
 
@@ -40,7 +39,7 @@ prompt the user for clarification.
   number and `Last updated` set to today's date.
 
 - The successor's `Supersedes` field MUST link back to this proposal's index
-  number, so the cross-references are reciprocal.
+  number, or the gap MUST have been reported to the user.
 
 - The superseded proposal's row in `proposals/INDEX.md` MUST read
   `Superseded`.
@@ -48,16 +47,24 @@ prompt the user for clarification.
 - The superseded proposal's original pull request MUST carry `#superseded`
   alongside its type label, and MUST NOT carry `#released`.
 
-- The change MUST be committed directly to `latest/main` and pushed. An un-pushed
-  supersession leaves the archive claiming a retired feature is still in
-  effect.
+- The change MUST be committed directly to `latest/main` and pushed. An
+  un-pushed supersession leaves the archive claiming a retired feature is still
+  in effect.
 
-- Files under `specification/` MUST NOT have been changed, and no proposal
-  document MUST have been deleted or renumbered.
+- Files under `specification/` MUST NOT have been changed, and proposal
+  documents MUST NOT have been deleted or renumbered.
 
-## Instructions
+## Step-by-step instructions
 
 1.  Identify both proposals.
+
+    Check out `latest/main`, where both documents live, and bring it up to date
+    before you edit anything.
+
+    ```sh
+    git checkout latest/main
+    git pull --rebase
+    ```
 
     Read `proposals/<slug>/README.md` for the proposal being superseded, and
     confirm its `Status` reads `RELEASED` and its pull request carries
@@ -84,9 +91,9 @@ prompt the user for clarification.
     [`proposals/INDEX.md`](../../../proposals/INDEX.md) to read
     `Superseded`.
 
-5.  Confirm the successor's `Supersedes` field links back to this proposal.
-    The successor is edited through its own pull request, so if the back-link
-    is missing, flag it to the user rather than editing the successor here.
+5.  Confirm the successor's `Supersedes` field links back to this proposal. If
+    the back-link is missing, flag it to the user rather than editing the
+    successor here.
 
 6.  Swap the lifecycle label on the superseded proposal's original pull
     request, leaving the type label in place.
@@ -98,9 +105,8 @@ prompt the user for clarification.
 7.  Commit directly to `latest/main` and push.
 
     ```sh
-    git checkout latest/main
-    git pull --rebase
-    git commit -am "chore: supersede <short lowercase description>"
+    git add proposals/INDEX.md proposals/<slug>/
+    git commit -m "chore: supersede <short lowercase description>"
     git push
     ```
 
@@ -117,9 +123,9 @@ prompt the user for clarification.
   A proposal that has not shipped cannot retire a feature that is still live
   for real users. There is no standalone supersession.
 
-- The cross-references MUST be reciprocal: `Superseded by` on the old
-  proposal, `Supersedes` on the successor. A one-way link leaves the archive
-  ambiguous about which proposal is in effect.
+- The cross-references MUST be reciprocal — `Superseded by` on the old proposal,
+  `Supersedes` on the successor — or you MUST report the missing one. A one-way
+  link leaves the archive ambiguous about which proposal is in effect.
 
 - The change MUST be committed directly to `latest/main`, and pushed.
 
@@ -138,9 +144,8 @@ prompt the user for clarification.
 
 ## Edge cases
 
-- The successor's `Supersedes` field is missing or points elsewhere.
-
-  Complete the supersession and flag the gap, naming the successor and the
-  field to fix. The successor's document is immutable except for
-  cross-references, so the back-link can be added by a separate direct commit
-  to `latest/main` — but that is the user's call, not an edit to make silently.
+- If the successor's `Supersedes` field is missing or points elsewhere, then
+  complete the supersession and flag the gap, naming the successor and the field
+  to fix. The successor's document is immutable except for cross-references, so
+  the back-link can be added by a separate direct commit to `latest/main` — but
+  that is the user's call, not an edit to make silently.

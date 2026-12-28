@@ -29,6 +29,12 @@ already established. It is not suited to away-from-keyboard workflows.
 
 > Accept 42
 
+## Outcomes
+
+The proposal's status is `ACCEPTED`, with the decision recorded, and its pull
+request is labeled `#accepted`. The pull request and discussion thread stay
+open. If an approval gate isn't met, the agent says which and changes nothing.
+
 ## Recommended models
 
 A mid-tier model is sufficient. The transition is procedural, but judging the
@@ -44,10 +50,10 @@ means.
 ```mermaid
 flowchart LR
   %% Node labels and classes.
-  before["🤖🧑<br/>propose-spec"]:::anthropic
-  this["🤖🧑<br/>accept-spec"]:::anthropic
+  before["🤖<br/>propose-spec"]:::agentic
+  this["🤖<br/>accept-spec"]:::agentic
   build["🧑<br/>design, build, ship"]:::anthropic
-  after["🤖🧑<br/>release-spec"]:::anthropic
+  after["🤖🧑<br/>release-spec"]:::interactive
 
   %% Main workflow sequence.
   before ==> this
@@ -56,8 +62,9 @@ flowchart LR
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
-  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:2px
-  classDef anthropic fill:#fff3cd,stroke:#856404,color:#856404,stroke-width:1px,stroke-dasharray:2 3
+  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:1px
+  classDef interactive fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px,stroke-dasharray:6 3
+  classDef anthropic fill:#d4edda,stroke:#155724,color:#155724,stroke-width:2px,stroke-dasharray:6 3
 ```
 
 ## Related skills

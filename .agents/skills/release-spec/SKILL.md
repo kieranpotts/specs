@@ -1,12 +1,12 @@
 ---
 name: release-spec
 description: >-
-  Land an accepted proposal and its specification edits in the `latest/main` trunk
-  once the implementation is live in production, then assign the proposal its
-  number. Use when the user says something like "release this proposal", "this
-  proposal is live", "the implementation shipped", "release <slug>", or
-  "release <pr-number>". Do not use it for a change that has not yet shipped
-  to real users.
+  Land an accepted proposal and its specification edits in the `latest/main`
+  trunk once the implementation is live in production, then assign the proposal
+  its number. Use when the user says something like "release this proposal",
+  "this proposal is live", "the implementation shipped", "release <slug>", or
+  "release <pr-number>". Do not use it for a change that has not yet shipped to
+  real users.
 compatibility: >-
   requires Read, Edit, Bash (git, gh)
 license: CC0-1.0
@@ -15,22 +15,21 @@ license: CC0-1.0
 # Release spec
 
 Move a proposal from `ACCEPTED` to `RELEASED`: confirm the change is live,
-squash-merge the proposal document and its specification edits into `latest/main`,
-close the discussion thread, and assign the proposal its number in
-`proposals/INDEX.md`.
+squash-merge the proposal document and its specification edits into
+`latest/main`, close the discussion thread, and assign the proposal its number
+in `proposals/INDEX.md`.
 
 ## Parameters
 
-Determine the following information from the surrounding context and
-environment, if possible. If you're uncertain about the required parameters,
-prompt the user for clarification.
+Infer the inputs from the conversation, working directory, and environment.
+Ask the user if a required input is missing or ambiguous.
 
-- **Target proposal — REQUIRED.** Infer it from the checked-out branch
+- **Target proposal (REQUIRED)** — Infer it from the checked-out branch
   (`latest/proposal/<slug>` or `latest/epic/<slug>`). If on `latest/main`, use
-  the user's description, or list the open `#accepted` pull requests and ask
-  the user to choose.
+  the user's description, or list the open `#accepted` pull requests and ask the
+  user to choose.
 
-- **Explicit instruction to merge — REQUIRED.** Confirm with the user before
+- **Explicit instruction to merge (REQUIRED)** — Confirm with the user before
   merging. The merge is irreversible in practice, since a merged proposal is
   immutable.
 
@@ -56,7 +55,7 @@ prompt the user for clarification.
 - The proposal's directory MUST NOT have been renamed. The number lives only
   in the index, so that links to `proposals/<slug>/` never break.
 
-## Instructions
+## Step-by-step instructions
 
 1.  Identify the proposal and confirm it is `ACCEPTED`.
 
@@ -92,7 +91,8 @@ prompt the user for clarification.
     reading `ACCEPTED`.
 
     ```sh
-    git commit -am "chore: release <short lowercase description>"
+    git add proposals/<slug>/
+    git commit -m "chore: release <short lowercase description>"
     git push
     ```
 
@@ -127,7 +127,13 @@ prompt the user for clarification.
       }' -F id=<discussionId>
     ```
 
-9.  Assign the proposal its number, on `latest/main`.
+9.  Assign the proposal its number, on `latest/main`. First check out
+    `latest/main` and pull the merge.
+
+    ```sh
+    git checkout latest/main
+    git pull --rebase
+    ```
 
     Find the highest number in
     [`proposals/INDEX.md`](../../../proposals/INDEX.md), increment it, and
@@ -137,9 +143,8 @@ prompt the user for clarification.
     to `proposals/<slug>/`.
 
     ```sh
-    git checkout latest/main
-    git pull --rebase
-    git commit -am "chore: assign proposal <number>"
+    git add proposals/INDEX.md
+    git commit -m "chore: assign proposal <number>"
     git push
     ```
 
@@ -172,15 +177,11 @@ prompt the user for clarification.
 
 ## Edge cases
 
-- Implementation revealed the shipped behavior differs from the accepted
-  specification.
+- If the shipped behavior differs from the accepted specification, then do not
+  release. Report the drift and stop, so the specification edits can be
+  corrected on the branch first. The pull request is still open precisely so
+  that this can happen.
 
-  Do not release. Report the drift and stop, so the specification edits can
-  be corrected on the branch first. The pull request is still open precisely
-  so that this can happen.
-
-- The merge succeeded but assigning the number failed.
-
-  Retry step 9 on `latest/main`. The number is assigned by a separate direct
-  commit, so a failure there leaves the merge intact and needs no rework of the
-  pull request.
+- If the merge succeeded but assigning the number failed, then retry step 9 on
+  `latest/main`. The number is assigned by a separate direct commit, so a
+  failure there leaves the merge intact and needs no rework of the pull request.

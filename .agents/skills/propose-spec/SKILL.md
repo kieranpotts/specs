@@ -20,14 +20,13 @@ proposal yourself, and do not decide it.
 
 ## Parameters
 
-Determine the following information from the surrounding context and
-environment, if possible. If you're uncertain about the required parameters,
-prompt the user for clarification.
+Infer the inputs from the conversation, working directory, and environment.
+Ask the user if a required input is missing or ambiguous.
 
-- **Target proposal — REQUIRED.** Infer it from the checked-out branch
+- **Target proposal (REQUIRED)** — Infer it from the checked-out branch
   (`latest/proposal/<slug>` or `latest/epic/<slug>`). If on `latest/main`, use
-  the user's description, or list the open draft pull requests and ask the
-  user to choose.
+  the user's description, or list the open draft pull requests and ask the user
+  to choose.
 
 ## Success criteria
 
@@ -41,10 +40,10 @@ prompt the user for clarification.
 - The status change MUST be pushed, because reviewers read the proposal from
   the remote branch.
 
-- No decision MUST have been recorded: `Decided by` and `Decision date` stay
+- A decision MUST NOT have been recorded: `Decided by` and `Decision date` stay
   blank, and the proposal MUST NOT have been merged.
 
-## Instructions
+## Step-by-step instructions
 
 1.  Identify the proposal and its pull request.
 
@@ -70,7 +69,7 @@ prompt the user for clarification.
     `Proposed change` section.
 
     ```sh
-    git diff latest/main --name-only -- specification/
+    git diff latest/main...HEAD --name-only -- specification/
     ```
 
 4.  Update the document: set `Status` to `PROPOSED` and `Last updated` to
@@ -93,7 +92,8 @@ prompt the user for clarification.
 7.  Commit and push the document change.
 
     ```sh
-    git commit -am "chore: mark <short lowercase description> ready for review"
+    git add proposals/<slug>/
+    git commit -m "chore: mark <short lowercase description> ready for review"
     git push
     ```
 
@@ -115,8 +115,8 @@ prompt the user for clarification.
   - `Alternatives` — at least one alternative considered.
   - `Tradeoffs and risks` — an honest account of the downsides.
 
-- No unfilled template tokens (`#...`, `YYYY-MM-DD`, `NNNN`) or placeholder
-  prompts MUST remain in any completed section.
+- Unfilled template tokens (`#...`, `YYYY-MM-DD`, `NNNN`) and placeholder
+  prompts MUST NOT remain in any completed section.
 
 - The branch MUST edit `specification/` to describe the intended end state,
   and those edits MUST match the `Proposed change` section.
@@ -144,12 +144,11 @@ prompt the user for clarification.
 
 ## Edge cases
 
-- The branch has no changes under `specification/`.
-
-  Stop and report it. A proposal with no specification edits describes no end
-  state, so there is nothing for stakeholders to review. The one case worth
-  checking before rejecting outright is a proposal that only withdraws a
-  requirement — that still shows as a deletion in the diff.
+- If the branch has no changes under `specification/`, then stop and report it.
+  A proposal with no specification edits describes no end state, so there is
+  nothing for stakeholders to review. The one case worth checking before
+  rejecting outright is a proposal that only withdraws a requirement — that
+  still shows as a deletion in the diff.
 
 ## References
 

@@ -20,17 +20,16 @@ the pull request — acceptance is a decision, not a release.
 
 ## Parameters
 
-Determine the following information from the surrounding context and
-environment, if possible. If you're uncertain about the required parameters,
-prompt the user for clarification.
+Infer the inputs from the conversation, working directory, and environment.
+Ask the user if a required input is missing or ambiguous.
 
-- **Target proposal — REQUIRED.** Infer it from the checked-out branch
+- **Target proposal (REQUIRED)** — Infer it from the checked-out branch
   (`latest/proposal/<slug>` or `latest/epic/<slug>`). If on `latest/main`, use
-  the user's description, or list the open `#proposed` pull requests and ask
-  the user to choose.
+  the user's description, or list the open `#proposed` pull requests and ask the
+  user to choose.
 
-- **Decision record — REQUIRED.** Who approved the proposal, and on what
-  date. Ask the user where the surrounding context does not supply both.
+- **Decision record (REQUIRED)** — Who approved the proposal, and on what date.
+  Ask the user where the surrounding context does not supply both.
 
 ## Success criteria
 
@@ -50,10 +49,10 @@ prompt the user for clarification.
 - The status change MUST be pushed, because reviewers read the decision from
   the remote branch.
 
-- No proposal number MUST have been assigned, and no row MUST have been added
-  to `proposals/INDEX.md` — numbering waits for merge.
+- A proposal number MUST NOT have been assigned, and a row MUST NOT have been
+  added to `proposals/INDEX.md` — numbering waits for merge.
 
-## Instructions
+## Step-by-step instructions
 
 1.  Identify the proposal and confirm it is `PROPOSED`.
 
@@ -93,7 +92,8 @@ prompt the user for clarification.
 5.  Commit and push.
 
     ```sh
-    git commit -am "chore: accept <short lowercase description>"
+    git add proposals/<slug>/
+    git commit -m "chore: accept <short lowercase description>"
     git push
     ```
 
@@ -143,11 +143,9 @@ prompt the user for clarification.
 
 ## Edge cases
 
-- The proposal is sound but a dependency is still `PROPOSED`.
-
-  Do not accept it. Report the blocking dependency and stop. Accepting a
-  proposal whose dependency may yet be rejected queues work that cannot be
-  built.
+- If the proposal is sound but a dependency is still `PROPOSED`, then do not
+  accept it. Report the blocking dependency and stop. Accepting a proposal whose
+  dependency may yet be rejected queues work that cannot be built.
 
 ## References
 

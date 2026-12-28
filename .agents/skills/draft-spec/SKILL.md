@@ -20,21 +20,20 @@ Do not write the substance of the proposal, and do not edit `specification/`.
 
 ## Parameters
 
-Determine the following information from the surrounding context and
-environment, if possible. If you're uncertain about the required parameters,
-prompt the user for clarification.
+Infer the inputs from the conversation, working directory, and environment.
+Ask the user if a required input is missing or ambiguous.
 
-- **A description of the proposed change — REQUIRED.** A short statement of
-  the new or changed requirement, in the user's own words. Prompt for it if
-  the user has not given one.
+- **Description of the proposed change (REQUIRED)** — A short statement of the
+  new or changed requirement, in the user's own words. Prompt for it if the user
+  has not given one.
 
-- **Change type — OPTIONAL.** One of `BEHAVIOR`, `QUALITY`, or `EPIC`. Infer
-  it from the description where you can, and ask the user when the
-  description is genuinely ambiguous.
+- **Change type (OPTIONAL)** — One of `BEHAVIOR`, `QUALITY`, or `EPIC`. Infer it
+  from the description where you can, and ask the user when the description is
+  genuinely ambiguous.
 
-- **A product-requirements document (PRD) — OPTIONAL.** The business-language
-  statement of need this proposal is specified from. When absent, the
-  proposal has no origin document and the `Origin` field is removed.
+- **Product-requirements document (PRD) (OPTIONAL)** — The business-language
+  statement of need this proposal is specified from. When absent, the proposal
+  has no origin document and the `Origin` field is removed.
 
 ## Success criteria
 
@@ -62,7 +61,7 @@ prompt the user for clarification.
   scaffolds the proposal only, and the specification edits are authored
   afterwards.
 
-## Instructions
+## Step-by-step instructions
 
 1.  Capture the description of the proposed change, and prompt the user for
     it if they did not supply one.
@@ -195,7 +194,8 @@ prompt the user for clarification.
 12. Commit and push the document changes.
 
     ```sh
-    git commit -am "chore: link pull request and discussion thread"
+    git add proposals/<slug>/
+    git commit -m "chore: link pull request and discussion thread"
     git push
     ```
 
@@ -242,17 +242,14 @@ prompt the user for clarification.
 
 ## Edge cases
 
-- The `gh` client is unavailable or not authenticated.
+- If the `gh` client is unavailable or not authenticated, then stop and report
+  the failure. Leave the branch and the proposal document in place so the user
+  can open the pull request and discussion by hand, then fill in the
+  `Proposal PR` and `Discussion thread` fields themselves.
 
-  Stop and report the failure. Leave the branch and the proposal document in
-  place so the user can open the pull request and discussion by hand, then
-  fill in the `Proposal PR` and `Discussion thread` fields themselves.
-
-- The repository has no discussion category matching the proposal's type.
-
-  Create the discussion in the closest available category and flag the
-  mismatch to the user, rather than skipping the discussion thread
-  altogether.
+- If the repository has no discussion category matching the proposal's type,
+  then create the discussion in the closest available category and flag the
+  mismatch to the user, rather than skipping the discussion thread altogether.
 
 ## References
 

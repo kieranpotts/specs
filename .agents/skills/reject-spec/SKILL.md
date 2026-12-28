@@ -1,9 +1,9 @@
 ---
 name: reject-spec
 description: >-
-  Revert a proposal's specification edits and land the proposal document in
-  the `latest/main` trunk as a permanent record of the decision not to proceed.
-  Use when the user says something like "reject this proposal", "this proposal was
+  Revert a proposal's specification edits and land the proposal document in the
+  `latest/main` trunk as a permanent record of the decision not to proceed. Use
+  when the user says something like "reject this proposal", "this proposal was
   not approved", "reject <slug>", or "reject <pr-number>". Do not use it to
   delete a proposal or to close one that was never proposed.
 compatibility: >-
@@ -14,32 +14,32 @@ license: CC0-1.0
 # Reject spec
 
 Move a proposal from `PROPOSED` to `REJECTED`: revert the specification edits,
-record the decision on the proposal document, squash-merge it into `latest/main`,
-close the discussion thread, and assign the proposal its number. The decision
-and its rationale are preserved permanently; the system is left unchanged.
+record the decision on the proposal document, squash-merge it into
+`latest/main`, close the discussion thread, and assign the proposal its number.
+The decision and its rationale are preserved permanently; the system is left
+unchanged.
 
 ## Parameters
 
-Determine the following information from the surrounding context and
-environment, if possible. If you're uncertain about the required parameters,
-prompt the user for clarification.
+Infer the inputs from the conversation, working directory, and environment.
+Ask the user if a required input is missing or ambiguous.
 
-- **Target proposal — REQUIRED.** Infer it from the checked-out branch
+- **Target proposal (REQUIRED)** — Infer it from the checked-out branch
   (`latest/proposal/<slug>` or `latest/epic/<slug>`). If on `latest/main`, use
-  the user's description, or list the open `#proposed` pull requests and ask
-  the user to choose.
+  the user's description, or list the open `#proposed` pull requests and ask the
+  user to choose.
 
-- **Explicit confirmation that the decision is to reject — REQUIRED.** Never
+- **Explicit confirmation that the decision is to reject (REQUIRED)** — Never
   infer a rejection from a lukewarm discussion. Ask the user outright before
   touching anything.
 
-- **Explicit instruction to merge — REQUIRED.** Confirm with the user before
+- **Explicit instruction to merge (REQUIRED)** — Confirm with the user before
   merging. A merged proposal is immutable.
 
 ## Success criteria
 
-- `git diff latest/main --name-only -- specification/` MUST return nothing on the
-  branch once the revert is complete.
+- `git diff latest/main --name-only -- specification/` MUST return nothing on
+  the branch once the revert is complete.
 
 - `proposals/<slug>/README.md` MUST read `Status: REJECTED`, with
   `Decision date` set to the rejection date and `Last updated` set to today's
@@ -51,18 +51,18 @@ prompt the user for clarification.
 - The pull request MUST carry `#rejected` alongside its type label, and MUST
   NOT carry `#proposed`.
 
-- The proposal document MUST be squash-merged into `latest/main`, under the message
-  `<type>: <short lowercase description> - REJECTED`.
+- The proposal document MUST be squash-merged into `latest/main`, under the
+  message `<type>: <short lowercase description> - REJECTED`.
 
 - The discussion thread MUST be closed as resolved.
 
-- `proposals/INDEX.md` on `latest/main` MUST carry a new row for this proposal, with
-  the next sequential number and `Rejected` status.
+- `proposals/INDEX.md` on `latest/main` MUST carry a new row for this proposal,
+  with the next sequential number and `Rejected` status.
 
 - The proposal document MUST NOT have been deleted, and its directory MUST
   NOT have been renamed.
 
-## Instructions
+## Step-by-step instructions
 
 1.  Identify the proposal and confirm the decision.
 
@@ -88,8 +88,8 @@ prompt the user for clarification.
     git diff latest/main --name-only -- specification/
     ```
 
-4.  Revert those edits: restore the `latest/main` version of each changed file, and
-    delete any file the branch added.
+4.  Revert those edits: restore the `latest/main` version of each changed file,
+    and delete any file the branch added.
 
     ```sh
     git checkout latest/main -- specification/<path/to/file>
@@ -157,16 +157,22 @@ prompt the user for clarification.
 11. Assign the proposal its number, on `latest/main`.
 
     A rejected proposal is archived in the ordered log like any other, so it
-    takes the next number. Find the highest number in
+    takes the next number. First check out `latest/main` and pull the merge.
+
+    ```sh
+    git checkout latest/main
+    git pull --rebase
+    ```
+
+    Find the highest number in
     [`proposals/INDEX.md`](../../../proposals/INDEX.md), increment it, and
     zero-pad to four digits. Add a row carrying the number, the title, the
     type (`Feature`, `Quality`, or `Epic`), the `Rejected` status, and the
     proposal's `Decision date`, linking the number to `proposals/<slug>/`.
 
     ```sh
-    git checkout latest/main
-    git pull --rebase
-    git commit -am "chore: assign proposal <number>"
+    git add proposals/INDEX.md
+    git commit -m "chore: assign proposal <number>"
     git push
     ```
 
@@ -207,8 +213,7 @@ prompt the user for clarification.
 
 ## Edge cases
 
-- The branch touched files outside `specification/` and `proposals/<slug>/`.
-
-  Report them and stop. This skill reverts specification edits only; an
-  unexpected change elsewhere means the branch carried more than one concern
-  and needs untangling by hand first.
+- If the branch touched files outside `specification/` and `proposals/<slug>/`,
+  then report them and stop. This skill reverts specification edits only; an
+  unexpected change elsewhere means the branch carried more than one concern and
+  needs untangling by hand first.

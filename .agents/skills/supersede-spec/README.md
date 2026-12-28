@@ -28,6 +28,12 @@ back-link on the successor. It is not suited to away-from-keyboard workflows.
 
 > The catalog read API is now superseded by the catalog read API v2.
 
+## Outcomes
+
+The old proposal's status is `SUPERSEDED` in its document, in the index, and on
+its original pull request. The change is pushed to `latest/main` in one commit.
+If the newer proposal doesn't link back, the agent tells you which field to fix.
+
 ## Recommended models
 
 A fast, cheap model is sufficient. The work is a small, well-defined set of
@@ -41,16 +47,17 @@ never claims two proposals are simultaneously in effect over the same feature.
 ```mermaid
 flowchart LR
   %% Node labels and classes.
-  before["🤖🧑<br/>release-spec<br/>(successor)"]:::anthropic
-  this["🤖🧑<br/>supersede-spec"]:::anthropic
+  before["🤖🧑<br/>release-spec<br/>(successor)"]:::interactive
+  this["🤖<br/>supersede-spec"]:::agentic
 
   %% Main workflow sequence.
   before ==> this
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
-  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:2px
-  classDef anthropic fill:#fff3cd,stroke:#856404,color:#856404,stroke-width:1px,stroke-dasharray:2 3
+  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:1px
+  classDef interactive fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px,stroke-dasharray:6 3
+  classDef anthropic fill:#d4edda,stroke:#155724,color:#155724,stroke-width:2px,stroke-dasharray:6 3
 ```
 
 ## Related skills

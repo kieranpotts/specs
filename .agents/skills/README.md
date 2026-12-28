@@ -42,13 +42,13 @@ or a merge.
 
 ```mermaid
 flowchart LR
-  draft["🤖🧑<br/><b>draft-spec</b>"]:::anthropic
+  draft["🤖<br/><b>draft-spec</b>"]:::agentic
   write["🧑<br/>write requirements proposal<br/>and draft spec edits"]:::anthropic
-  propose["🤖🧑<br/><b>propose-spec</b>"]:::anthropic
-  accept["🤖🧑<br/><b>accept-spec</b>"]:::anthropic
-  release["🤖🧑<br/><b>release-spec</b>"]:::anthropic
-  supersede["🤖🧑<br/><b>supersede-spec</b>"]:::anthropic
-  reject["🤖🧑<br/><b>reject-spec</b>"]:::anthropic
+  propose["🤖<br/><b>propose-spec</b>"]:::agentic
+  accept["🤖<br/><b>accept-spec</b>"]:::agentic
+  release["🤖🧑<br/><b>release-spec</b>"]:::interactive
+  supersede["🤖<br/><b>supersede-spec</b>"]:::agentic
+  reject["🤖🧑<br/><b>reject-spec</b>"]:::interactive
 
   draft ==> write
   write ==> propose
@@ -58,12 +58,13 @@ flowchart LR
   propose -.-> reject
 
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
-  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:2px
-  classDef anthropic fill:#fff3cd,stroke:#856404,color:#856404,stroke-width:2px,stroke-dasharray:2 3
+  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:1px
+  classDef interactive fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px,stroke-dasharray:6 3
+  classDef anthropic fill:#d4edda,stroke:#155724,color:#155724,stroke-width:2px,stroke-dasharray:6 3
 ```
 
-The skills in this project are focused on the mechanics of managing the lifecycle
-of requirements proposals and changes to the specification artifacts.
+The skills in this project are focused on the mechanics of managing the
+lifecycle of requirements proposals and changes to the specification artifacts.
 For help with the specification work itself — working out what a requirement
 should be and writing it up as a proposal — you may instruct agents to use the
 [**specify**](https://github.com/kieranpotts/skills/tree/latest/dev/skills/specify)

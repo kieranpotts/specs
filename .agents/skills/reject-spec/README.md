@@ -27,6 +27,12 @@ not suited to away-from-keyboard workflows.
 
 > Reject 42
 
+## Outcomes
+
+The proposal document is merged into `latest/main` with the status `REJECTED`,
+and has a number in the index. The specification is unchanged. The branch is
+deleted and the discussion thread is closed.
+
 ## Recommended models
 
 A mid-tier model is sufficient. The steps are procedural, but reverting the
@@ -41,9 +47,9 @@ simply abandoned and its branch closed, with nothing merged.
 ```mermaid
 flowchart LR
   %% Node labels and classes.
-  before["🤖🧑<br/>propose-spec"]:::anthropic
+  before["🤖<br/>propose-spec"]:::agentic
   review["🧑<br/>stakeholder review"]:::anthropic
-  this["🤖🧑<br/>reject-spec"]:::anthropic
+  this["🤖🧑<br/>reject-spec"]:::interactive
 
   %% Main workflow sequence.
   before ==> review
@@ -51,8 +57,9 @@ flowchart LR
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
-  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:2px
-  classDef anthropic fill:#fff3cd,stroke:#856404,color:#856404,stroke-width:1px,stroke-dasharray:2 3
+  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:1px
+  classDef interactive fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px,stroke-dasharray:6 3
+  classDef anthropic fill:#d4edda,stroke:#155724,color:#155724,stroke-width:2px,stroke-dasharray:6 3
 ```
 
 ## Related skills

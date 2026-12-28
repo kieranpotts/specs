@@ -27,6 +27,12 @@ meant. It is not suited to away-from-keyboard workflows.
 
 > Propose 42
 
+## Outcomes
+
+If the proposal passes the check, its status is `PROPOSED`, and its pull request
+is out of draft and labeled `#proposed`. If it doesn't, the agent lists what's
+missing and changes nothing.
+
 ## Recommended models
 
 A mid-tier model is sufficient. Applying the readiness gate calls for judgment
@@ -44,8 +50,8 @@ happens.
 flowchart LR
   %% Node labels and classes.
   before["🧑<br/>author proposal<br/>and spec edits"]:::anthropic
-  this["🤖🧑<br/>propose-spec"]:::anthropic
-  after["🤖🧑<br/>accept-spec<br/>or reject-spec"]:::anthropic
+  this["🤖<br/>propose-spec"]:::agentic
+  after["🤖🧑<br/>accept-spec<br/>or reject-spec"]:::interactive
 
   %% Main workflow sequence.
   before ==> this
@@ -53,8 +59,9 @@ flowchart LR
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
-  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:2px
-  classDef anthropic fill:#fff3cd,stroke:#856404,color:#856404,stroke-width:1px,stroke-dasharray:2 3
+  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:1px
+  classDef interactive fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px,stroke-dasharray:6 3
+  classDef anthropic fill:#d4edda,stroke:#155724,color:#155724,stroke-width:2px,stroke-dasharray:6 3
 ```
 
 ## Related skills
