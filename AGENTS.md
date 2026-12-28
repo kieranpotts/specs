@@ -98,6 +98,9 @@ direct to `latest/main`.
 
 - The issue tracker is only for maintenance of this repository.
 
+- Agents SHOULD use `tmp/` at the repository root as their scratchpad. Create
+  the directory as needed. Git ignores its contents.
+
 The conventions for writing specification content itself – Gherkin scenarios,
 requirement identifiers, the qualities taxonomy, deprecation marking – are
 documented where that content lives: see
