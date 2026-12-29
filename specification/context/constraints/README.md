@@ -84,5 +84,5 @@ External systems and services this system relies on to function.
   callers present. The system cannot authorize any request without it.
 
 - **Payment provider** — authorizes and captures card payments at
-  [checkout](../glossary/), and holds the cardholder data the system deliberately
-  does not. A checkout cannot complete without it.
+  [checkout](../glossary/), and holds the cardholder data the system
+  deliberately does not. A checkout cannot complete without it.

@@ -69,14 +69,15 @@ This proposal introduces the following specification artifacts.
   not only browse and hold them — while keeping the authoritative catalog as its
   foundation.
 
-- [Scope](../../specification/context/overview/scope.md): Purchasing and payments
-  moved from _out-of-scope_ to _in-scope_ — basket management, checkout, and card
-  payment. Inventory management and user account management remain out-of-scope.
+- [Scope](../../specification/context/overview/scope.md): Purchasing and
+  payments moved from _out-of-scope_ to _in-scope_ — basket management,
+  checkout, and card payment. Inventory management and user account management
+  remain out-of-scope.
 
 - [Actors](../../specification/context/actors/README.md): New **Shopper** tier —
-  an Authenticated User who may assemble a basket, check out, and pay. The Shopper
-  sits alongside the Partner as a distinct authenticated capability, not above it
-  in privilege.
+  an Authenticated User who may assemble a basket, check out, and pay. The
+  Shopper sits alongside the Partner as a distinct authenticated capability, not
+  above it in privilege.
 
 - [Glossary](../../specification/context/glossary/README.md): New terms —
   **Basket**, **Order**, **Payment**, **Checkout**, and **Shopper**.
@@ -101,20 +102,18 @@ This proposal introduces the following specification artifacts.
   **Shopper** column; new _Manage basket_, _Check out_, and _View own orders_
   capabilities, stated against Shopper.
 
-- [Rules](../../specification/requirements/behaviors/rules/README.md): R2 further
-  narrowed (checkout is a second caller-facing path to `status` change); new R6
-  (checkout requires every basket product `available` or held by the checking-out
-  Shopper), R7 (payment capture precedes `sold`), R8 (a failed or abandoned
-  checkout releases any holds and leaves products unsold); the lifecycle diagram
-  gains the checkout-driven `reserved → sold` transition.
+- [Rules](../../specification/requirements/behaviors/rules/README.md): R2
+  further narrowed (checkout is a second caller-facing path to `status` change);
+  new R6 (checkout requires every basket product `available` or held by the
+  checking-out Shopper), R7 (payment capture precedes `sold`), R8 (a failed or
+  abandoned checkout releases any holds and leaves products unsold); the
+  lifecycle diagram gains the checkout-driven `reserved → sold` transition.
 
-- [Checkout
-  feature](../../specification/requirements/behaviors/features/checkout.feature):
+- [Checkout feature](../../specification/requirements/behaviors/features/checkout.feature):
   New feature — assemble a basket, check out, capture payment, mark products
   `sold`, including the payment-declined and provider-unavailable paths.
 
-- [Capture payment
-  feature](../../specification/requirements/behaviors/features/capture-payment.feature):
+- [Capture payment feature](../../specification/requirements/behaviors/features/capture-payment.feature):
   New feature — the idempotent payment-capture step, including retry under a
   client-supplied idempotency key and the double-charge-prevention guarantee.
 
@@ -149,7 +148,8 @@ against.
 - **Regulatory burden.** Handling card payment pulls the platform into PCI-DSS
   scope. Mitigated by never storing raw card data ourselves — card details go
   directly to the payment provider (Stripe) and only a payment token and result
-  are retained. Recorded as a [constraint](../../specification/context/constraints/README.md).
+  are retained. Recorded as a
+  [constraint](../../specification/context/constraints/README.md).
 
 - **Dependency and liability surface.** The platform now depends on an external
   payment provider for authorization and capture, and inherits refund and

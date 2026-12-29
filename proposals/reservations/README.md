@@ -23,21 +23,21 @@ RELEASED
 ## Summary
 
 Add a reservation capability to the catalog API: a new **Partner** actor may
-place a temporary hold on an available product and release a hold it owns. This is
-the first caller-facing capability that changes catalog state, and it introduces
-a third tier to the actor hierarchy. Reservations expire automatically after a
-configurable hold window.
+place a temporary hold on an available product and release a hold it owns. This
+is the first caller-facing capability that changes catalog state, and it
+introduces a third tier to the actor hierarchy. Reservations expire
+automatically after a configurable hold window.
 
 ## Motivation
 
-Retailers and marketplace operators (see [proposal
-0001](../catalog-read-api/README.md)) report that customers regularly express
-interest in a specific product, but a sale takes time to arrange — a home visit,
-a deposit, a transport booking. Today nothing prevents two consumers from being
-shown the same `available` product and both being told it is for sale, because
-the catalog is read-only and offers no way to hold a product. The result is
-double-promised products, disappointed customers, and manual reconciliation outside
-any system.
+Retailers and marketplace operators (see
+[proposal 0001](../catalog-read-api/README.md)) report that customers regularly
+express interest in a specific product, but a sale takes time to arrange — a
+home visit, a deposit, a transport booking. Today nothing prevents two consumers
+from being shown the same `available` product and both being told it is for
+sale, because the catalog is read-only and offers no way to hold a product. The
+result is double-promised products, disappointed customers, and manual
+reconciliation outside any system.
 
 A reservation gives a trusted integrator a way to hold a product for a bounded
 period while a sale is arranged, and to release it promptly if the sale falls
@@ -53,10 +53,11 @@ MEDIUM
 This proposal extends the actor hierarchy and the API surface, and introduces
 the first caller-driven state change. Existing read-only consumers are
 unaffected: no existing endpoint, field, or permission changes for Anonymous or
-Authenticated Users, and the `Product` model gains only an optional `reservation`
-attribute that is absent unless a product is held. The notable new concerns are
-concurrency (two Partners racing to reserve the same product), idempotent retries on
-the write path, and the operational machinery for expiring stale holds.
+Authenticated Users, and the `Product` model gains only an optional
+`reservation` attribute that is absent unless a product is held. The notable new
+concerns are concurrency (two Partners racing to reserve the same product),
+idempotent retries on the write path, and the operational machinery for expiring
+stale holds.
 
 ## Proposed change
 
@@ -77,9 +78,9 @@ This proposal introduces the following specification artifacts.
   **Partner**, **Hold window**, **Idempotency key** — and the **Reservation**
   definition revised to reflect caller-managed holds.
 
-- [Domain model](../../specification/context/model/README.md): `Product` gains an
-  optional `reservation` attribute (`heldBy`, `expiresAt`), present only while
-  `reserved`; the embedded `Reservation` value object and its link to the
+- [Domain model](../../specification/context/model/README.md): `Product` gains
+  an optional `reservation` attribute (`heldBy`, `expiresAt`), present only
+  while `reserved`; the embedded `Reservation` value object and its link to the
   Partner actor are added to the ER and class diagrams.
 
 - [System context](../../specification/context/overview/system-context.md): The
@@ -101,14 +102,12 @@ This proposal introduces the following specification artifacts.
   requires `available`), R4 (only the holder may release), R5 (reservations
   expire); lifecycle annotations updated to show caller-triggered transitions.
 
-- [Reserve a product
-  feature](../../specification/requirements/behaviors/features/reserve-product.feature):
+- [Reserve a product feature](../../specification/requirements/behaviors/features/reserve-product.feature):
   New feature — reserve an available product, rejection of already-reserved/sold
   products, idempotent retry, forbidden for non-Partners, unauthenticated
   rejection.
 
-- [Release a reservation
-  feature](../../specification/requirements/behaviors/features/release-reservation.feature):
+- [Release a reservation feature](../../specification/requirements/behaviors/features/release-reservation.feature):
   New feature — release a held reservation, rejection of releasing another
   Partner's hold, idempotent no-op release, forbidden for non-Partners,
   unauthenticated rejection.
@@ -121,11 +120,10 @@ This proposal introduces the following specification artifacts.
   annotated call-sequence for the Partner reservation flow, with the three
   resolution paths (sale, release, expiry).
 
-- [Quality: Latency](../../specification/requirements/qualities/performance-efficiency/latency.md): New
-  400ms p95 threshold for the write endpoints.
+- [Quality: Latency](../../specification/requirements/qualities/performance-efficiency/latency.md):
+  New 400ms p95 threshold for the write endpoints.
 
-- [Quality:
-  Idempotence](../../specification/requirements/qualities/reliability/idempotence.md):
+- [Quality: Idempotence](../../specification/requirements/qualities/reliability/idempotence.md):
   Reserve made idempotent via a caller-supplied key; release idempotent by
   nature.
 
@@ -137,26 +135,28 @@ held product is unavailable to everyone else); the business wants it limited to
 vetted partners with a contractual relationship and an audit trail.
 
 **Reservations never expire; the holder must always release explicitly.**
-Rejected because partners forget, integrations crash, and products would be stranded
-in `reserved` indefinitely. An automatic hold window bounds the damage from an
-abandoned reservation. The cost is the operational machinery to expire holds.
+Rejected because partners forget, integrations crash, and products would be
+stranded in `reserved` indefinitely. An automatic hold window bounds the damage
+from an abandoned reservation. The cost is the operational machinery to expire
+holds.
 
 **Model a `Reservation` as its own first-class entity.** A separate entity with
 its own lifecycle would generalize more cleanly to multiple concurrent holds or
 a waitlist. Rejected for now as over-engineered: a product holds at most one
-reservation at a time, so an optional attribute on `Product` is sufficient. Revisit
-if waitlisting is ever proposed.
+reservation at a time, so an optional attribute on `Product` is sufficient.
+Revisit if waitlisting is ever proposed.
 
 ## Tradeoffs and risks
 
 - **Concurrency on reserve.** Two Partners may attempt to reserve the same
-  `available` product simultaneously. The specification requires that exactly one
-  succeeds and the other is rejected (R3); the implementation must enforce this
-  atomically. A naive read-then-write will admit double holds under load.
+  `available` product simultaneously. The specification requires that exactly
+  one succeeds and the other is rejected (R3); the implementation must enforce
+  this atomically. A naive read-then-write will admit double holds under load.
 
-- **Clock dependence of expiry.** R5 makes a product's observable status depend on
-  elapsed time. Tests and consumers must not assume a reservation is still held
-  right up to `expiresAt`; expiry processing may lag the timestamp slightly.
+- **Clock dependence of expiry.** R5 makes a product's observable status depend
+  on elapsed time. Tests and consumers must not assume a reservation is still
+  held right up to `expiresAt`; expiry processing may lag the timestamp
+  slightly.
 
 - **Idempotency-key hygiene is the caller's responsibility.** A Partner that
   reuses a key across different products, or fails to send one, loses the

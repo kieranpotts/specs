@@ -89,9 +89,10 @@ with two different query models.
   50,000-record capacity target. The implementation team must choose an
   appropriate indexing strategy.
 - **Tag matching is exact:** The specification requires exact tag matches (eg.
-  "eco-friendly" does not match "eco friendly"). This may frustrate consumers
-  if tag values are not normalized consistently when listings are created. Tag normalization is an administrative concern outside the scope of
-  this API, but it is a real operational risk.
+  "eco-friendly" does not match "eco friendly"). This may frustrate consumers if
+  tag values are not normalized consistently when listings are created. Tag
+  normalization is an administrative concern outside the scope of this API, but
+  it is a real operational risk.
 - **No relevance ranking:** Search results are returned in the default list
   order (id ascending). Consumers requiring ranked results must implement
   ranking client-side.

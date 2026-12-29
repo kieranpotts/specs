@@ -70,7 +70,6 @@ should be and writing it up as a proposal — you may instruct agents to use the
 [**specify**](https://github.com/kieranpotts/skills/tree/latest/dev/skills/specify)
 skill in my global skills collection.
 
-
 ## Compatibility
 
 These skills are compatible with the [Agent Skills](https://agentskills.io/)

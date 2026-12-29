@@ -103,19 +103,20 @@ declined.
     | Epic | `EPIC` | `create: <description>` |
 
 5.  Open a [discussion thread](https://github.com/kieranpotts/specs/discussions)
-    using the appropriate form for the proposal type (feature, quality, or epic).
-    Link the discussion and the pull request to each other, recording the thread
-    in the proposal document's `Discussion thread` field.
+    using the appropriate form for the proposal type (feature, quality, or
+    epic). Link the discussion and the pull request to each other, recording the
+    thread in the proposal document's `Discussion thread` field.
 
 6.  When the proposal and specification edits are ready for review, set
     `Status` to `PROPOSED`, mark the PR ready, and apply `#proposed`.
 
 7.  Record the decision and replace the state label.
 
-    - **Accepted.** Check the [Definition of Ready](./docs/definition-of-ready.md)
-      before acceptance. Set `ACCEPTED` and apply `#accepted`. Plan delivery
-      in the product backlog. Keep the PR open until the change is live,
-      then set `RELEASED` and replace `#accepted` with `#released`.
+    - **Accepted.** Check the
+      [Definition of Ready](./docs/definition-of-ready.md) before acceptance.
+      Set `ACCEPTED` and apply `#accepted`. Plan delivery in the product
+      backlog. Keep the PR open until the change is live, then set `RELEASED`
+      and replace `#accepted` with `#released`.
     - **Rejected.** Set `REJECTED` and apply `#rejected`. Record the reason
       and revert the specification edits. Keep the proposal and its files.
 

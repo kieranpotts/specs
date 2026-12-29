@@ -148,8 +148,8 @@ Ask the user if a required input is missing or ambiguous.
     git push
     ```
 
-10. Report the transition. A released proposal stays in effect until a later
-    proposal supersedes it.
+10.  Report the transition. A released proposal stays in effect until a later
+     proposal supersedes it.
 
 ## Rules
 

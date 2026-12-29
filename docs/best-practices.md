@@ -59,16 +59,17 @@ Don't forget to cover the unhappy paths, too: empty results, not-found,
 unauthorized, etc. The edge cases are where requirements are often the most
 ambiguous.
 
-Cross-cutting invariants that constrain many features ("a product has only
-one status at a time") do not belong in any single scenario. Better to state them as
+Cross-cutting invariants that constrain many features ("a product has only one
+status at a time") do not belong in any single scenario. Better to state them as
 business rules and have the scenarios reference them.
 
 ## Specify the problem, not the solution
 
-Describe observable outcomes. If an API is part of the product, document
-its public contract under [interfaces](../specification/requirements/behaviors/interfaces/).
-Keep implementation choices such as class names, database tables, and
-frameworks in the design docs and RFCs.
+Describe observable outcomes. If an API is part of the product, document its
+public contract under
+[interfaces](../specification/requirements/behaviors/interfaces/). Keep
+implementation choices such as class names, database tables, and frameworks in
+the design docs and RFCs.
 
 Likewise, use the vocabulary of the business domain (customer, order, refund)
 rather than the vocabulary of the codebase (entity, repository, DTO,

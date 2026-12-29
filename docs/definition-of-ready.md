@@ -9,7 +9,7 @@ Use this checklist to decide whether the team can build and verify it.
 
 ## The checklist
 
-A proposal's specification edits are ready when *all* of the following hold:
+A proposal's specification edits are ready when _all_ of the following hold:
 
 - **The requirements are clear and sufficiently unambiguous.** A reader can
   tell what the system must do without guessing at intent. The same terms mean
@@ -63,5 +63,5 @@ move backwards to `DRAFT`.
   workflow that verifies this checklist when moving a proposal from `PROPOSED`
   to `ACCEPTED`.
 
-- [TS-1: Software Requirements Specification](https://kieranpotts.com/standards/001): The
-  upstream standard these criteria derive from.
+- [TS-1: Software Requirements Specification](https://kieranpotts.com/standards/001):
+  The upstream standard these criteria derive from.

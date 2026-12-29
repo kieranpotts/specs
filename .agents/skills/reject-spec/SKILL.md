@@ -139,44 +139,44 @@ Ask the user if a required input is missing or ambiguous.
     git push origin --delete latest/proposal/<slug>   # or latest/epic/<slug>
     ```
 
-10. Close the discussion thread as resolved. `gh` has no native discussion
-    command, so look up the node ID and close it via the GraphQL API.
+10.  Close the discussion thread as resolved. `gh` has no native discussion
+     command, so look up the node ID and close it via the GraphQL API.
 
-    ```sh
-    gh api graphql -f query='
-      query($owner:String!, $name:String!, $number:Int!) {
-        repository(owner:$owner, name:$name) { discussion(number:$number) { id } }
-      }' -F owner=<owner> -F name=<repo> -F number=<discussionNumber>
+     ```sh
+     gh api graphql -f query='
+       query($owner:String!, $name:String!, $number:Int!) {
+         repository(owner:$owner, name:$name) { discussion(number:$number) { id } }
+       }' -F owner=<owner> -F name=<repo> -F number=<discussionNumber>
 
-    gh api graphql -f query='
-      mutation($id:ID!) {
-        closeDiscussion(input:{discussionId:$id, reason:RESOLVED}) { discussion { closed } }
-      }' -F id=<discussionId>
-    ```
+     gh api graphql -f query='
+       mutation($id:ID!) {
+         closeDiscussion(input:{discussionId:$id, reason:RESOLVED}) { discussion { closed } }
+       }' -F id=<discussionId>
+     ```
 
-11. Assign the proposal its number, on `latest/main`.
+11.  Assign the proposal its number, on `latest/main`.
 
-    A rejected proposal is archived in the ordered log like any other, so it
-    takes the next number. First check out `latest/main` and pull the merge.
+     A rejected proposal is archived in the ordered log like any other, so it
+     takes the next number. First check out `latest/main` and pull the merge.
 
-    ```sh
-    git checkout latest/main
-    git pull --rebase
-    ```
+     ```sh
+     git checkout latest/main
+     git pull --rebase
+     ```
 
-    Find the highest number in
-    [`proposals/INDEX.md`](../../../proposals/INDEX.md), increment it, and
-    zero-pad to four digits. Add a row carrying the number, the title, the
-    type (`Feature`, `Quality`, or `Epic`), the `Rejected` status, and the
-    proposal's `Decision date`, linking the number to `proposals/<slug>/`.
+     Find the highest number in
+     [`proposals/INDEX.md`](../../../proposals/INDEX.md), increment it, and
+     zero-pad to four digits. Add a row carrying the number, the title, the
+     type (`Feature`, `Quality`, or `Epic`), the `Rejected` status, and the
+     proposal's `Decision date`, linking the number to `proposals/<slug>/`.
 
-    ```sh
-    git add proposals/INDEX.md
-    git commit -m "chore: assign proposal <number>"
-    git push
-    ```
+     ```sh
+     git add proposals/INDEX.md
+     git commit -m "chore: assign proposal <number>"
+     git push
+     ```
 
-12. Report the transition.
+12.  Report the transition.
 
 ## Rules
 

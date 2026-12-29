@@ -47,7 +47,8 @@ Places a temporary hold on an `available` [`Product`](../../../context/model/),
 moving it to `reserved` and recording the caller as the holder. Requires a
 [Partner](../../../context/actors/) caller. The operation is idempotent under a
 caller-supplied idempotency key (see
-[idempotence](../../qualities/reliability/idempotence.md)). Behavior is specified in
+[idempotence](../../qualities/reliability/idempotence.md)). Behavior is
+specified in
 [`features/reserve-product.feature` (F4)](../features/reserve-product.feature),
 constrained by [rule R3](../rules/).
 
@@ -72,9 +73,10 @@ Converts the caller's [`Basket`](../../../context/model/) into an
 provider and, on success, moves every purchased
 [`Product`](../../../context/model/) to `sold`. Requires a
 [Shopper](../../../context/actors/) caller. The payment step is idempotent under
-a caller-supplied key (see [idempotence](../../qualities/reliability/idempotence.md)).
-Behavior is specified in
-[`features/checkout.feature` (F6)](../features/checkout.feature) and
+a caller-supplied key (see
+[idempotence](../../qualities/reliability/idempotence.md)). Behavior is
+specified in [`features/checkout.feature` (F6)](../features/checkout.feature)
+and
 [`features/capture-payment.feature` (F7)](../features/capture-payment.feature),
 constrained by [rules R6–R8](../rules/).
 

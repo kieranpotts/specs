@@ -96,14 +96,12 @@ This proposal introduces the following specification artifacts.
   invariant, the read-only-to-callers invariant, and the
   `available → reserved → sold` state machine.
 
-- [List products
-  feature](../../specification/requirements/behaviors/features/list-products.feature):
+- [List products feature](../../specification/requirements/behaviors/features/list-products.feature):
   New feature file specifying list and filter behavior, including pagination,
   status filter, type filter, price range filter, empty result, and
   unauthenticated rejection.
 
-- [Get product by ID
-  feature](../../specification/requirements/behaviors/features/get-product.feature):
+- [Get product by ID feature](../../specification/requirements/behaviors/features/get-product.feature):
   New feature file specifying retrieval of a single product by ID, including the
   not-found and unauthenticated cases.
 
@@ -111,26 +109,22 @@ This proposal introduces the following specification artifacts.
   Acme Catalog-specific latency thresholds for list/search (300ms p95) and
   get-by-ID (100ms p99).
 
-- [Quality:
-  Throughput](../../specification/requirements/qualities/performance-efficiency/throughput.md): Minimum
-  throughput of 200 req/s normal, 600 req/s peak.
+- [Quality: Throughput](../../specification/requirements/qualities/performance-efficiency/throughput.md):
+  Minimum throughput of 200 req/s normal, 600 req/s peak.
 
 - [Quality: Capacity](../../specification/requirements/qualities/performance-efficiency/capacity.md):
   Support for 5,000 concurrent callers and a catalog of at least 50,000 records.
 
-- [Quality:
-  Compatibility](../../specification/requirements/qualities/compatibility/browser-and-api-compatibility.md):
+- [Quality: Compatibility](../../specification/requirements/qualities/compatibility/browser-and-api-compatibility.md):
   API protocol compatibility commitments: any HTTP client, no proprietary SDK
   required, backwards-compatible within a major version.
 
-- [Quality:
-  Portability](../../specification/requirements/qualities/flexibility/portability.md):
+- [Quality: Portability](../../specification/requirements/qualities/flexibility/portability.md):
   Deployable in local development and cloud-hosted production without code
   changes; no proprietary service lock-in.
 
-- [Quality:
-  Idempotence](../../specification/requirements/qualities/reliability/idempotence.md): All
-  read operations are idempotent; clients may safely retry on failure.
+- [Quality: Idempotence](../../specification/requirements/qualities/reliability/idempotence.md):
+  All read operations are idempotent; clients may safely retry on failure.
 
 ## Alternatives
 

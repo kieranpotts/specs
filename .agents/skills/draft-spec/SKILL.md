@@ -149,61 +149,61 @@ Ask the user if a required input is missing or ambiguous.
 
     Record the returned pull request number in the `Proposal PR` field.
 
-10. Apply exactly one type label, in full uppercase.
+10.  Apply exactly one type label, in full uppercase.
 
-    ```sh
-    gh pr edit <number> --add-label "<TYPE>"
-    ```
+     ```sh
+     gh pr edit <number> --add-label "<TYPE>"
+     ```
 
-11. Open the discussion thread, using the category matching the proposal's
-    type. `gh` has no native discussion command, so use the GraphQL API to
-    look up the repository ID and category IDs:
+11.  Open the discussion thread, using the category matching the proposal's
+     type. `gh` has no native discussion command, so use the GraphQL API to
+     look up the repository ID and category IDs:
 
-    ```sh
-    gh api graphql -f query='
-      query($owner:String!, $name:String!) {
-        repository(owner:$owner, name:$name) {
-          id
-          discussionCategories(first:20) { nodes { id name } }
-        }
-      }' -F owner=<owner> -F name=<repo>
-    ```
+     ```sh
+     gh api graphql -f query='
+       query($owner:String!, $name:String!) {
+         repository(owner:$owner, name:$name) {
+           id
+           discussionCategories(first:20) { nodes { id name } }
+         }
+       }' -F owner=<owner> -F name=<repo>
+     ```
 
-    Create the discussion, referencing the pull request:
+     Create the discussion, referencing the pull request:
 
-    ```sh
-    gh api graphql -f query='
-      mutation($repoId:ID!, $categoryId:ID!, $title:String!, $body:String!) {
-        createDiscussion(input:{repositoryId:$repoId, categoryId:$categoryId, title:$title, body:$body}) {
-          discussion { url }
-        }
-      }' -F repoId=<repoId> -F categoryId=<categoryId> \
-        -f title="<commit type>: <short lowercase description>" \
-        -f body="Discussion thread for the <short lowercase description> proposal (PR #<number>). Please leave all feedback here, not on the pull request."
-    ```
+     ```sh
+     gh api graphql -f query='
+       mutation($repoId:ID!, $categoryId:ID!, $title:String!, $body:String!) {
+         createDiscussion(input:{repositoryId:$repoId, categoryId:$categoryId, title:$title, body:$body}) {
+           discussion { url }
+         }
+       }' -F repoId=<repoId> -F categoryId=<categoryId> \
+         -f title="<commit type>: <short lowercase description>" \
+         -f body="Discussion thread for the <short lowercase description> proposal (PR #<number>). Please leave all feedback here, not on the pull request."
+     ```
 
-    Record the returned URL in the `Discussion thread` field, and add it to
-    the pull request body so the two cross-reference each other:
+     Record the returned URL in the `Discussion thread` field, and add it to
+     the pull request body so the two cross-reference each other:
 
-    ```sh
-    gh pr edit <number> --body "$(gh pr view <number> --json body -q .body)
+     ```sh
+     gh pr edit <number> --body "$(gh pr view <number> --json body -q .body)
 
-    Discussion thread: <discussionUrl> — Please leave all review feedback there, not on this pull request."
-    ```
+     Discussion thread: <discussionUrl> — Please leave all review feedback there, not on this pull request."
+     ```
 
-12. Commit and push the document changes.
+12.  Commit and push the document changes.
 
-    ```sh
-    git add proposals/<slug>/
-    git commit -m "chore: link pull request and discussion thread"
-    git push
-    ```
+     ```sh
+     git add proposals/<slug>/
+     git commit -m "chore: link pull request and discussion thread"
+     git push
+     ```
 
-13. Report what you scaffolded, and direct the user to author the
-    specification content next, following
-    [`docs/best-practices.md`](../../../docs/best-practices.md) and the
-    `specification/requirements/` subdirectory READMEs. The pull request
-    stays a draft until those edits are complete.
+13.  Report what you scaffolded, and direct the user to author the
+     specification content next, following
+     [`docs/best-practices.md`](../../../docs/best-practices.md) and the
+     `specification/requirements/` subdirectory READMEs. The pull request
+     stays a draft until those edits are complete.
 
 ## Rules
 

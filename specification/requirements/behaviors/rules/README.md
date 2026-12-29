@@ -54,15 +54,15 @@ _Replace the illustrative rules below with your own._
   input. Expiry is observable to callers only as a subsequent `available`
   status.
 
-- **R6 — Checkout requires purchasable products.** A [Shopper](../../../context/actors/)
-  may check out a basket only if every product in it is either `available`, or
-  `reserved` by a hold the Shopper's own checkout consumes. A product that is
-  `sold`, or `reserved` by a different holder, makes the whole checkout fail
-  without moving any product's status.
+- **R6 — Checkout requires purchasable products.** A
+  [Shopper](../../../context/actors/) may check out a basket only if every
+  product in it is either `available`, or `reserved` by a hold the Shopper's own
+  checkout consumes. A product that is `sold`, or `reserved` by a different
+  holder, makes the whole checkout fail without moving any product's status.
 
-- **R7 — Payment precedes sale.** A product moves to `sold` through checkout only
-  after its [`Payment`](../../../context/model/) is `captured`. If payment is
-  declined or the provider is unavailable, no product in the basket moves to
+- **R7 — Payment precedes sale.** A product moves to `sold` through checkout
+  only after its [`Payment`](../../../context/model/) is `captured`. If payment
+  is declined or the provider is unavailable, no product in the basket moves to
   `sold` (R8). Payment capture is idempotent under a caller-supplied key, so a
   retried checkout never captures twice (see
   [idempotence](../../qualities/reliability/idempotence.md)).
@@ -95,8 +95,8 @@ stateDiagram-v2
 ```
 
 - **available → reserved.** A [Partner](../../../context/actors/) places the
-  product on hold (R3), or the administrative function does so. The reserving Partner is
-  recorded as the holder.
+  product on hold (R3), or the administrative function does so. The reserving
+  Partner is recorded as the holder.
 
 - **reserved → available.** The holding Partner releases the reservation (R4),
   the reservation lapses (R5), a failed checkout releases the hold (R8),
@@ -106,10 +106,10 @@ stateDiagram-v2
   product through checkout, once payment is captured (R7), or the administrative
   function records the sale.
 
-- **reserved → sold.** A reserved product is purchased — the holder's own checkout
-  consumes the hold (R6) once payment is captured (R7), or the administrative
-  function records the sale. `sold` is terminal — a sold product undergoes no
-  further transitions.
+- **reserved → sold.** A reserved product is purchased — the holder's own
+  checkout consumes the hold (R6) once payment is captured (R7), or the
+  administrative function records the sale. `sold` is terminal — a sold product
+  undergoes no further transitions.
 
 No other transitions are valid. In particular, a product never returns from
 `sold`, and a failed checkout moves no product into `sold` (R8).

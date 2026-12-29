@@ -52,8 +52,9 @@ the resulting architecture.
 
 Use these six repositories to answer different questions about the same system.
 
-- [**📋 Software Requirements Specification (SRS)**](https://github.com/kieranpotts/specs) (this repository) —
-  What does the system do today? What changes have been proposed?
+- [**📋 Software Requirements Specification (SRS)**](https://github.com/kieranpotts/specs)
+  (this repository) — What does the system do today? What changes have been
+  proposed?
 
 - [**📐 Design Docs**](https://github.com/kieranpotts/design) —
   How is the production system structured, and how do its parts interact?

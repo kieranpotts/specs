@@ -1,7 +1,7 @@
 # System context
 
-This diagram places the Acme Catalog API in its external landscape — the actors that
-call it, and the external systems it depends on. It is a
+This diagram places the Acme Catalog API in its external landscape — the actors
+that call it, and the external systems it depends on. It is a
 [C4](https://c4model.com/) system-context view: a single box for the system
 itself, surrounded by the people and systems it interacts with. Internal
 structure is deliberately omitted; that is an implementation concern recorded in
