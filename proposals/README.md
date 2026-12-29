@@ -15,17 +15,18 @@ proposals/
 ├── TEMPLATE.md       # the starting point for a new proposal
 └── <slug>/
     ├── README.md                 # the proposal document
-    ├── product-requirements.md   # the originating PRD, preserved (if any)
+    ├── product-requirements.md   # a copy of the PRD, if not in the ideas repo
     └── …                         # wireframes, mock-ups, or other supporting artifacts
 ```
 
 A proposal's directory holds its `README.md` (the proposal itself, copied from
 [`TEMPLATE.md`](./TEMPLATE.md)) plus any supporting artifacts.
 
-If a proposal starts with a [product requirements document](../docs/prd.md),
-save an unchanged copy as `product-requirements.md` and link to it from
-`Origin`. Keep the original intact as the proposal evolves. Omit `Origin`
-if there is no source document.
+If a proposal starts with a [product requirements document](../docs/prd.md) from
+the [ideas repository](https://github.com/kieranpotts/ideas), link to it from
+`Origin`. If the document came from anywhere else, save an unchanged copy as
+`product-requirements.md` and link to that. Keep the original intact as the
+proposal evolves. Omit `Origin` if there is no source document.
 
 ## How it works
 

@@ -89,8 +89,13 @@ direct to `latest/main`.
 
 - Removing a requirement MUST go through the same lifecycle.
 
-- `product-requirements.md` (the `Origin` PRD) MUST NOT be edited once written.
-  Record changed understanding in the proposal or specification.
+- `Origin` MUST link to the product requirements document (PRD) that the
+  proposal came from, if there is one. Link to an accepted PRD in the
+  [ideas repository](https://github.com/kieranpotts/ideas). Only save a copy, as
+  `product-requirements.md`, if the PRD came from anywhere else.
+
+- The origin PRD, linked or copied, MUST NOT be edited. Record changed
+  understanding in the proposal or specification.
 
 - A proposal SHOULD NOT be `PROPOSED` until ready for review, and after that
   SHOULD NOT change materially except in response to feedback.

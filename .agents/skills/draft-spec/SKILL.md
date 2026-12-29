@@ -32,7 +32,8 @@ Ask the user if a required input is missing or ambiguous.
   genuinely ambiguous.
 
 - **Product-requirements document (PRD) (OPTIONAL)** — The business-language
-  statement of need this proposal is specified from. When absent, the proposal
+  statement of need this proposal is specified from, as a link, a file path, or
+  pasted text. When absent, the proposal
   has no origin document and the `Origin` field is removed.
 
 ## Success criteria
@@ -44,9 +45,10 @@ Ask the user if a required input is missing or ambiguous.
   `proposals/TEMPLATE.md`, with its metadata header filled in and `Status`
   reading `DRAFT`.
 
-- If a PRD was supplied, `proposals/<slug>/product-requirements.md` MUST hold
-  it verbatim and the `Origin` field MUST link it; otherwise the `Origin`
-  field MUST have been removed.
+- If a PRD was supplied, the `Origin` field MUST link to it: directly, for an
+  accepted PRD in the ideas repository, or to a verbatim copy in
+  `proposals/<slug>/product-requirements.md`, for any other. If no PRD was
+  supplied, the `Origin` field MUST have been removed.
 
 - A draft pull request MUST be open, titled `<commit type>: <short lowercase
   description>`, carrying exactly one type label and no lifecycle label.
@@ -102,10 +104,16 @@ Ask the user if a required input is missing or ambiguous.
 
 6.  Preserve the originating PRD, if there is one.
 
-    Write it verbatim to `proposals/<slug>/product-requirements.md`, beside
-    the `README.md`. Save it as-supplied: do not edit, summarize, or reformat
-    it. Its worth is that it captures the requirement exactly as it arrived,
-    before specification.
+    If it is in the [ideas repository](https://github.com/kieranpotts/ideas),
+    check that it is merged into `latest/main` and its `Status` is `ACCEPTED`.
+    It is already preserved there, so do not copy it. If it has any other
+    status, tell the user and ask whether to continue. If they do, copy it as
+    below, because it may still change.
+
+    If it came from anywhere else, write it verbatim to
+    `proposals/<slug>/product-requirements.md`, beside the `README.md`. Save it
+    as-supplied: do not edit, summarize, or reformat it. Its worth is that it
+    captures the requirement exactly as it arrived, before specification.
 
     Where no PRD exists — the change is small enough to specify directly, or
     originates from a bug or an internal decision — skip this step.
@@ -116,8 +124,9 @@ Ask the user if a required input is missing or ambiguous.
       user.name` if needed).
     - `Created` and `Last updated`: today's date, `YYYY-MM-DD`.
     - `Status`: `DRAFT`.
-    - `Origin`: `./product-requirements.md` if a PRD was preserved in step 6;
-      otherwise remove the field.
+    - `Origin`: the URL of the accepted PRD's directory on `latest/main` in the
+      ideas repository, or `./product-requirements.md` if you made a copy in
+      step 6. If there is no PRD, remove the field.
     - Leave `Decided by`, `Decision date`, and `Implementation trackers`
       blank. `Proposal PR` and `Discussion thread` are filled in later in
       this procedure, once those artifacts exist.
@@ -137,8 +146,8 @@ Ask the user if a required input is missing or ambiguous.
       characteristic.
 
 9.  Commit and open the draft pull request. Staging the whole proposal
-    directory picks up the preserved `product-requirements.md` alongside the
-    `README.md`.
+    directory picks up `product-requirements.md`, if there is one, alongside
+    the `README.md`.
 
     ```sh
     git add proposals/<slug>/
@@ -233,7 +242,7 @@ Ask the user if a required input is missing or ambiguous.
 - You MUST NOT assign a proposal number. Numbers are assigned in
   `proposals/INDEX.md` only after merge.
 
-- The preserved PRD MUST be treated as a frozen input, never edited,
+- The PRD, linked or copied, MUST be treated as a frozen input, never edited,
   summarized, or reformatted. The proposal document and the specification
   edits evolve; its origin record does not.
 

@@ -84,10 +84,13 @@ declined.
 
 2.  Copy the [proposal template](./proposals/TEMPLATE.md) to
     `proposals/<slug>/README.md`. Explain the rationale, impact on the
-    business and customers, and alternatives. If you received a
-    [product requirements document (PRD)](./docs/prd.md), preserve it
-    verbatim alongside the proposal as `product-requirements.md` and link
-    to it from `Origin`. Otherwise, remove the field.
+    business and customers, and alternatives. If the change
+    started with a [product requirements document (PRD)](./docs/prd.md), link
+    to it from `Origin`. Link directly to an accepted PRD in the
+    [ideas repository](https://github.com/kieranpotts/ideas). If the PRD came
+    from anywhere else, preserve it verbatim alongside the proposal as
+    `product-requirements.md` and link to that. If there is no PRD, remove
+    the field.
 
 3.  Edit the [specification](./specification/) to describe the system as
     it will work once the change ships.
@@ -147,12 +150,12 @@ declined.
 - Withdrawing a requirement MUST go through the proposal lifecycle like any
   other change. There is no lightweight path for removing behavior.
 
-- The preserved `product-requirements.md` (the `Origin` PRD) MUST be treated as
-  immutable from the moment it is written – stricter than the proposal
+- The `Origin` PRD MUST be treated as immutable, whether it is linked or
+  preserved as `product-requirements.md` – stricter than the proposal
   document, which stays editable while the PR is open. It records the
   requirement as it arrived, before specification. Capture any change of
   understanding in the proposal `README.md` or the spec edits, never by editing
-  the preserved PRD.
+  the PRD. If the goal or scope itself changes, write a new PRD.
 
 - A proposal SHOULD NOT enter `PROPOSED` until it is ready for review.
   Authors MAY seek early feedback in the discussion while drafting.

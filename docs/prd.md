@@ -13,9 +13,15 @@ An SRS turns product goals into testable requirements. Developers and
 testers use its acceptance criteria to check whether the system meets
 those goals.
 
-A proposal can start without a PRD. If one exists, keep an unchanged copy
-alongside the [proposal](../proposals/) so reviewers can compare the
-original request with the specification.
+PRDs are written, reviewed, and archived in the
+[ideas repository](https://github.com/kieranpotts/ideas). Once a PRD is accepted
+there, it no longer changes. Link to it from the `Origin` field of the
+[proposal](../proposals/), so reviewers can compare the original request with
+the specification.
+
+If a PRD came from anywhere else, such as a customer, keep an unchanged copy
+alongside the proposal and link to that instead. A proposal can also start
+without a PRD.
 
 | Comparison | PRD | SRS |
 | ---------- | --- | --- |

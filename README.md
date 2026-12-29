@@ -12,7 +12,8 @@ Read the specification on `latest/main` to see what users can expect in
 production. Merge changes once the corresponding release is live.
 
 Read the proposal archive to understand why requirements changed and which
-alternatives the team rejected. A proposal may also prompt a
+alternatives the team rejected. A proposal often starts with an accepted
+[product idea](https://github.com/kieranpotts/ideas). It may also prompt a
 [request for comments](https://github.com/kieranpotts/rfc) on a technical
 decision. The [design docs](https://github.com/kieranpotts/design) describe
 the resulting architecture.
@@ -50,7 +51,11 @@ the resulting architecture.
 
 ## Ecosystem
 
-Use these six repositories to answer different questions about the same system.
+Use these seven repositories to answer different questions about the same
+system.
+
+- [**💡 Product Ideas**](https://github.com/kieranpotts/ideas) — What should we
+  build next, and why?
 
 - [**📋 Software Requirements Specification (SRS)**](https://github.com/kieranpotts/specs)
   (this repository) — What does the system do today? What changes have been

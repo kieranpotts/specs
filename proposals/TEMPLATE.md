@@ -8,11 +8,12 @@
 - Proposal PR: #...
 - Discussion thread:
 - Implementation trackers:
-- Origin: ./product-requirements.md
+- Origin: https://github.com/kieranpotts/ideas/tree/latest/main/ideas/...
 
-<!-- If a product requirements document (PRD) supplied the original request,
-save it verbatim as product-requirements.md and link to it from Origin.
-Otherwise remove the Origin field. -->
+<!-- If an accepted product requirements document (PRD) in the ideas repository
+supplied the original request, link to it from Origin. If the PRD came from
+anywhere else, save it verbatim as product-requirements.md and link to
+./product-requirements.md. Otherwise remove the Origin field. -->
 
 ## Status
 
