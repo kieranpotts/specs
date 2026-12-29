@@ -42,8 +42,8 @@ unmerged and delete the branch.
 
 ## Workflow
 
-1.  Branch off `latest/main` as `latest/proposal/<slug>`, or `latest/epic/<slug>`
-    for an epic.
+1.  Branch off `latest/main` as `latest/proposal/<slug>`, or
+    `latest/epic/<slug>` for an epic.
 
 2.  Write `proposals/<slug>/README.md` from the template (rationale, impact,
     alternatives), and edit `specification/` to the intended final state.
@@ -53,13 +53,14 @@ unmerged and delete the branch.
     label: `BEHAVIOR`, `QUALITY`, or `EPIC`. Fill in the PR template above the
     horizontal rule, leaving the checklist.
 
-4.  Open a GitHub discussion using the form for that type. Cross-link it with the
-    PR and record it in `Discussion thread`.
+4.  Open a GitHub discussion using the form for that type. Cross-link it with
+    the PR and record it in `Discussion thread`.
 
 5.  When complete, mark the PR ready and label it `#proposed`.
 
-6.  Once decided, label `#accepted` or `#rejected`. If accepted, plan delivery in
-    the product backlog. If rejected, revert the specification edits and merge.
+6.  Once decided, label `#accepted` or `#rejected`. If accepted, plan delivery
+    in the product backlog. If rejected, revert the specification edits and
+    merge.
 
 7.  Once live in production, label `#released` and merge.
 
@@ -70,6 +71,11 @@ Squash-merge with the message `<type>: <description> - RELEASED|REJECTED`, where
 `<type>` is `behavior` (feature) or `update` (quality, epic). Then close the
 discussion, and number the proposal in `proposals/INDEX.md` with a commit
 direct to `latest/main`.
+
+## Tools
+
+- **`make format`** — Format the Markdown files, in place. To format only some
+  files, run `./run/format <file>...` directly.
 
 ## Rules
 
@@ -106,10 +112,11 @@ requirement identifiers, the qualities taxonomy, deprecation marking – are
 documented where that content lives: see
 [`specification/requirements/`](./specification/requirements/) and its
 subdirectory READMEs, and [`docs/best-practices.md`](./docs/best-practices.md).
-Read and apply these directly when authoring or editing specification
-artifacts – authoring is not itself a skill in this repository. The
+Read and apply these directly when authoring or editing specification artifacts
+– authoring is not itself a skill in this repository. The
 [`Definition of Ready`](./docs/definition-of-ready.md) states what "ready to
-accept" means, verified by [`/accept-spec`](./.agents/skills/accept-spec/SKILL.md).
+accept" means, verified by
+[`/accept-spec`](./.agents/skills/accept-spec/SKILL.md).
 
 ## Skills
 
